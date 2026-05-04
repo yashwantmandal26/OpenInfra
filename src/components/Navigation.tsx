@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-const navItems = [
+export const navItems = [
   { href: "/", label: "Dashboard", icon: Home },
   { href: "/bridges", label: "Infra Directory", icon: MapPin },
   { href: "/companies", label: "Accountability", icon: Trophy },
@@ -25,7 +25,7 @@ export function Navigation() {
   const pathname = usePathname();
 
   return (
-    <div className="flex flex-col h-full bg-white border-r border-border w-64 fixed left-0 top-0 z-50">
+    <div className="hidden lg:flex flex-col h-full bg-white border-r border-border w-64 fixed left-0 top-0 z-50">
       <div className="p-8">
         <Link href="/" className="flex flex-col gap-1 group">
           <div className="flex items-center gap-2">

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { BRIDGES, INCIDENTS, COMPANIES } from "../data/mock-data";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { MapPin, Info, Layers, Maximize2, AlertTriangle, ShieldCheck, MoveHorizontal, Building2, Camera, ExternalLink } from "lucide-react";
+import { MapPin, Info, Layers, AlertTriangle, ShieldCheck, Building2, Camera, ExternalLink } from "lucide-react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
@@ -19,18 +19,18 @@ export default function MapPage() {
   const googleMapsSearchUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(selectedProject.name + ' ' + selectedProject.state + ' India')}`;
 
   return (
-    <div className="h-[calc(100vh-4rem)] flex flex-col gap-6 animate-in fade-in duration-500">
-      <div className="flex justify-between items-center">
+    <div className="min-h-screen flex flex-col gap-6 animate-in fade-in duration-500">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div className="space-y-1">
           <h1 className="text-3xl font-black font-headline text-primary">Live Satellite Audit</h1>
           <p className="text-muted-foreground text-sm">Real-time inspection of coordinates and structural integrity.</p>
         </div>
-        <div className="flex gap-2">
-          <Badge variant="outline" className="bg-white border-border gap-1 shadow-sm px-3 py-1">
+        <div className="flex gap-2 w-full sm:w-auto">
+          <Badge variant="outline" className="hidden sm:flex bg-white border-border gap-1 shadow-sm px-3 py-1">
             <Layers className="h-3 w-3 text-primary" />
             <span className="font-bold">Telemetry Active</span>
           </Badge>
-          <Button variant="default" size="sm" className="shadow-lg font-black uppercase tracking-widest text-[10px]" onClick={() => window.open(googleMapsSearchUrl, '_blank')}>
+          <Button variant="default" size="sm" className="flex-1 sm:flex-none shadow-lg font-black uppercase tracking-widest text-[10px]" onClick={() => window.open(googleMapsSearchUrl, '_blank')}>
             <ExternalLink className="h-4 w-4 mr-2" /> Open In Google Maps
           </Button>
         </div>
@@ -38,52 +38,54 @@ export default function MapPage() {
 
       <div className="flex-1 grid grid-cols-1 lg:grid-cols-4 gap-6 overflow-hidden">
         {/* Sidebar Project List */}
-        <div className="lg:col-span-1 flex flex-col gap-3 overflow-y-auto pr-2 scrollbar-hide">
+        <div className="lg:col-span-1 flex flex-col gap-3 overflow-y-auto pr-2 max-h-[40vh] lg:max-h-none scrollbar-hide">
           <div className="sticky top-0 bg-background/95 backdrop-blur-sm z-10 py-2 border-b mb-2">
             <h3 className="text-[10px] font-black uppercase text-muted-foreground tracking-[0.2em]">Asset Registry</h3>
           </div>
-          {BRIDGES.map(project => {
-            const isSelected = selectedProject.id === project.id;
-            
-            return (
-              <button
-                key={project.id}
-                onClick={() => setSelectedProject(project)}
-                className={cn(
-                  "p-4 rounded-2xl border transition-all text-left group relative overflow-hidden",
-                  isSelected 
-                    ? "bg-primary border-primary text-primary-foreground shadow-xl shadow-primary/20 scale-[1.02]" 
-                    : "bg-white border-border hover:border-primary/50 text-foreground"
-                )}
-              >
-                <div className="flex justify-between items-start mb-2 relative z-10">
-                  <Badge className={cn(
-                    "text-[9px] px-1.5 py-0 border-none font-black uppercase",
-                    isSelected ? "bg-white/20 text-white" : "bg-muted text-muted-foreground"
-                  )}>
-                    {project.state}
-                  </Badge>
-                  {project.status === 'compromised' ? (
-                    <AlertTriangle className={cn("h-4 w-4", isSelected ? "text-white" : "text-destructive")} />
-                  ) : (
-                    <ShieldCheck className={cn("h-4 w-4", isSelected ? "text-white" : "text-[#4CCD38]")} />
+          <div className="flex lg:flex-col gap-3 overflow-x-auto lg:overflow-x-visible pb-4 lg:pb-0">
+            {BRIDGES.map(project => {
+              const isSelected = selectedProject.id === project.id;
+              
+              return (
+                <button
+                  key={project.id}
+                  onClick={() => setSelectedProject(project)}
+                  className={cn(
+                    "p-4 rounded-2xl border transition-all text-left group relative overflow-hidden shrink-0 w-[240px] lg:w-full",
+                    isSelected 
+                      ? "bg-primary border-primary text-primary-foreground shadow-xl shadow-primary/20 scale-[1.02]" 
+                      : "bg-white border-border hover:border-primary/50 text-foreground"
                   )}
-                </div>
-                <div className="font-black text-sm leading-tight mb-1 relative z-10 group-hover:underline">{project.name}</div>
-                <div className={cn("text-[10px] opacity-70 flex items-center gap-1 font-bold relative z-10")}>
-                  <MapPin className="h-3 w-3" />
-                  {project.lat.toFixed(5)}, {project.lng.toFixed(5)}
-                </div>
-                {isSelected && (
-                  <div className="absolute top-0 right-0 w-24 h-24 bg-white/5 rounded-full -mr-12 -mt-12" />
-                )}
-              </button>
-            );
-          })}
+                >
+                  <div className="flex justify-between items-start mb-2 relative z-10">
+                    <Badge className={cn(
+                      "text-[9px] px-1.5 py-0 border-none font-black uppercase",
+                      isSelected ? "bg-white/20 text-white" : "bg-muted text-muted-foreground"
+                    )}>
+                      {project.state}
+                    </Badge>
+                    {project.status === 'compromised' ? (
+                      <AlertTriangle className={cn("h-4 w-4", isSelected ? "text-white" : "text-destructive")} />
+                    ) : (
+                      <ShieldCheck className={cn("h-4 w-4", isSelected ? "text-white" : "text-[#4CCD38]")} />
+                    )}
+                  </div>
+                  <div className="font-black text-sm leading-tight mb-1 relative z-10 group-hover:underline truncate">{project.name}</div>
+                  <div className={cn("text-[10px] opacity-70 flex items-center gap-1 font-bold relative z-10")}>
+                    <MapPin className="h-3 w-3" />
+                    {project.lat.toFixed(3)}, {project.lng.toFixed(3)}
+                  </div>
+                  {isSelected && (
+                    <div className="absolute top-0 right-0 w-24 h-24 bg-white/5 rounded-full -mr-12 -mt-12" />
+                  )}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         {/* Map View */}
-        <div className="lg:col-span-2 relative bg-white rounded-3xl border border-border overflow-hidden shadow-2xl">
+        <div className="lg:col-span-2 relative bg-white rounded-3xl border border-border overflow-hidden shadow-2xl h-[400px] lg:h-auto">
           <iframe
             src={mapUrl}
             width="100%"
@@ -98,27 +100,24 @@ export default function MapPage() {
             )}
           />
           
-          <div className="absolute top-6 left-6 p-4 bg-black/80 backdrop-blur-xl rounded-2xl text-white border border-white/10 shadow-2xl space-y-3 max-w-[280px]">
+          <div className="absolute top-4 left-4 p-3 bg-black/80 backdrop-blur-xl rounded-2xl text-white border border-white/10 shadow-2xl space-y-2 max-w-[200px]">
             <div className="flex items-center gap-2">
               <div className={cn(
                 "w-2 h-2 rounded-full animate-pulse",
                 selectedProject.status === 'compromised' ? "bg-destructive" : "bg-[#4CCD38]"
               )} />
-              <span className="text-[10px] font-black uppercase tracking-widest opacity-80">
-                {selectedProject.status === 'compromised' ? 'Structural Alert' : 'Asset Operational'}
+              <span className="text-[9px] font-black uppercase tracking-widest opacity-80">
+                {selectedProject.status === 'compromised' ? 'Structural Alert' : 'Operational'}
               </span>
             </div>
-            <div className="space-y-1">
-              <div className="text-xs font-black">{selectedProject.name}</div>
-              <div className="text-[10px] opacity-70">Registry: {selectedProject.state}</div>
-            </div>
+            <div className="text-xs font-black truncate">{selectedProject.name}</div>
           </div>
         </div>
 
         {/* Audit Pane */}
-        <div className="lg:col-span-1 space-y-4 overflow-y-auto scrollbar-hide">
+        <div className="lg:col-span-1 space-y-4">
           <Card className="border-none shadow-xl overflow-hidden rounded-3xl bg-white">
-            <div className="h-44 relative group">
+            <div className="h-32 lg:h-44 relative group">
               <Image 
                 src={`https://picsum.photos/seed/${selectedProject.id}-real/600/400`}
                 fill
@@ -133,7 +132,7 @@ export default function MapPage() {
                   selectedProject.status === 'compromised' ? "bg-destructive/80" : "bg-black/50"
                 )}>
                   {selectedProject.status === 'compromised' ? <AlertTriangle className="h-3 w-3" /> : <Camera className="h-3 w-3" />} 
-                  {selectedProject.status === 'compromised' ? "Failure Evidence" : "Site Audit Photo"}
+                  Audit Photo
                 </Badge>
               </div>
             </div>
@@ -144,7 +143,7 @@ export default function MapPage() {
                 onClick={() => window.open(googleMapsSearchUrl, '_blank')}
               >
                 <MapPin className="h-4 w-4 mr-2 text-primary group-hover:scale-125 transition-transform" />
-                Inspect Coordinates on Maps
+                Inspect on Maps
               </Button>
 
               <div className="grid grid-cols-2 gap-4">
@@ -155,39 +154,14 @@ export default function MapPage() {
                   </Link>
                 </div>
                 <div className="p-3 bg-muted/30 rounded-2xl space-y-1">
-                  <div className="text-[9px] text-muted-foreground font-black uppercase tracking-wider">Health</div>
+                  <div className="text-[9px] text-muted-foreground font-black uppercase tracking-wider">Status</div>
                   <div className={cn(
                     "text-xs font-black flex items-center gap-1",
                     selectedProject.status === 'compromised' ? "text-destructive" : "text-[#4CCD38]"
                   )}>
-                    {selectedProject.status === 'compromised' ? <AlertTriangle className="h-3 w-3" /> : <ShieldCheck className="h-3 w-3" />}
-                    {selectedProject.status === 'compromised' ? "Compromised" : "Stable"}
+                    {selectedProject.status === 'compromised' ? "Alert" : "Stable"}
                   </div>
                 </div>
-              </div>
-
-              <div className="space-y-4">
-                <h4 className="text-[10px] font-black uppercase text-muted-foreground flex items-center gap-2 tracking-[0.2em]">
-                  <Info className="h-3 w-3 text-primary" /> 
-                  Audit Trail
-                </h4>
-                {projectIncidents.length > 0 ? (
-                  projectIncidents.map(incident => (
-                    <div key={incident.id} className="p-4 bg-destructive/5 border border-destructive/10 rounded-2xl space-y-3 group/item">
-                      <div className="flex justify-between items-center">
-                        <Badge variant="destructive" className="text-[8px] h-4 font-black uppercase">{incident.type}</Badge>
-                        <span className="text-[9px] text-muted-foreground font-bold">{incident.date}</span>
-                      </div>
-                      <p className="text-[11px] leading-relaxed font-medium">{incident.description}</p>
-                    </div>
-                  ))
-                ) : (
-                  <div className="p-6 bg-[#4CCD38]/5 border border-[#4CCD38]/10 rounded-3xl text-center space-y-2">
-                    <ShieldCheck className="h-8 w-8 text-[#4CCD38] mx-auto opacity-40" />
-                    <p className="text-[11px] text-[#2a7a21] font-black uppercase tracking-widest">Compliance Passed</p>
-                    <p className="text-[10px] text-[#2a7a21]/70">No structural failures or anomalies reported in recent telemetry.</p>
-                  </div>
-                )}
               </div>
             </CardContent>
           </Card>

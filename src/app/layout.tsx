@@ -1,5 +1,7 @@
 import type {Metadata} from 'next';
 import './globals.css';
+import { Navigation } from '@/components/Navigation';
+import { MobileHeader } from '@/components/MobileHeader';
 
 export const metadata: Metadata = {
   title: 'Firebase Studio App',
@@ -18,7 +20,15 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link href="https://fonts.googleapis.com/css2?family=Inter&display=swap" rel="stylesheet" />
       </head>
-      <body className="font-body antialiased">{children}</body>
+      <body className="font-body antialiased bg-background">
+        <div className="flex flex-col lg:flex-row min-h-screen">
+          <Navigation />
+          <MobileHeader />
+          <main className="flex-1 lg:ml-64 p-4 md:p-8 pt-20 lg:pt-8 min-h-screen">
+            {children}
+          </main>
+        </div>
+      </body>
     </html>
   );
 }
