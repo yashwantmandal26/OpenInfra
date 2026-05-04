@@ -109,7 +109,7 @@ export default function BridgeDetailPage({ params }: { params: { id: string } })
             <div className="text-[11px] font-black text-muted-foreground uppercase tracking-widest">Project Timeline</div>
             <History className="h-4 w-4 text-primary opacity-30" />
           </div>
-          <div className="text-2xl md:text-3xl font-black text-primary tracking-tighter">
+          <div className="text-xl md:text-2xl font-black text-primary tracking-tighter">
             {bridge.start_year} — {bridge.completion_year}
           </div>
           <div className="text-[11px] font-bold text-muted-foreground bg-muted/50 px-2.5 py-1 rounded-md inline-block">
@@ -139,11 +139,6 @@ export default function BridgeDetailPage({ params }: { params: { id: string } })
               <MapIcon className="h-6 w-6 text-primary" />
               Satellite Visual Verification
             </CardTitle>
-            <div className="flex gap-2">
-              <Link href="/map" className="text-xs text-primary font-black hover:underline flex items-center gap-1 uppercase tracking-widest bg-primary/5 px-4 py-2 rounded-xl">
-                Full Audit <Maximize2 className="h-4 w-4" />
-              </Link>
-            </div>
           </CardHeader>
           <CardContent className="p-8 pt-4 space-y-6">
             <div className="aspect-video relative rounded-[2rem] overflow-hidden border border-border shadow-inner bg-muted">
