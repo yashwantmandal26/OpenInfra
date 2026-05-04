@@ -17,6 +17,7 @@ import {
 import Link from "next/link";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
+import { FormattedDate } from "@/components/FormattedDate";
 
 export default function IncidentsPage() {
   const [searchTerm, setSearchTerm] = useState("");
@@ -103,9 +104,7 @@ export default function IncidentsPage() {
                       )}>
                         {incident.type}
                       </Badge>
-                      <div className="text-[11px] font-black text-muted-foreground/40 uppercase tracking-tighter">
-                        {new Date(incident.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}
-                      </div>
+                      <FormattedDate date={incident.date} format="full" className="text-muted-foreground/40" />
                     </div>
                   </div>
 

@@ -1,4 +1,3 @@
-
 import { BRIDGES, COMPANIES, INCIDENTS } from "@/app/data/mock-data";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -17,7 +16,7 @@ import {
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cn } from "@/lib/utils";
-import { IncidentDate } from "./incident-date";
+import { FormattedDate } from "@/components/FormattedDate";
 
 export default async function BridgeDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -197,7 +196,7 @@ export default async function BridgeDetailPage({ params }: { params: Promise<{ i
                     <div key={incident.id} className="p-5 bg-destructive/5 border border-destructive/10 rounded-3xl space-y-4">
                       <div className="flex justify-between items-start">
                         <Badge variant="destructive" className="font-black text-[10px] px-2 py-0.5">{incident.type}</Badge>
-                        <IncidentDate date={incident.date} />
+                        <FormattedDate date={incident.date} className="text-muted-foreground/60" />
                       </div>
                       <p className="text-[13px] font-bold leading-relaxed">{incident.description}</p>
                       <div className="pt-3 border-t border-destructive/10">

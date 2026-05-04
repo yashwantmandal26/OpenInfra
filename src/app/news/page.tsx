@@ -3,10 +3,11 @@
 import { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Newspaper, ExternalLink, Calendar, RefreshCw, Info, Search } from "lucide-react";
+import { Newspaper, ExternalLink, RefreshCw, Info, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
+import { FormattedDate } from "@/components/FormattedDate";
 
 interface NewsArticle {
   title: string;
@@ -120,10 +121,7 @@ export default function NewsPage() {
                   )}>
                     {article.category.replace('-', ' ')}
                   </Badge>
-                  <div className="flex items-center gap-1.5 text-[10px] font-black text-muted-foreground uppercase">
-                    <Calendar className="h-3.5 w-3.5" />
-                    {new Date(article.publishedAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}
-                  </div>
+                  <FormattedDate date={article.publishedAt} format="short" className="text-muted-foreground" />
                 </div>
                 <CardTitle className="text-xl font-black group-hover:text-primary dark:group-hover:text-foreground transition-colors leading-tight">
                   {article.title}
