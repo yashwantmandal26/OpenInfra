@@ -5,18 +5,19 @@ import { usePathname } from "next/navigation";
 import { 
   Home, 
   MapPin, 
-  Building2, 
   AlertTriangle, 
   Trophy, 
   Search,
   LayoutDashboard,
-  Newspaper
+  Newspaper,
+  Map as MapIcon
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const navItems = [
   { href: "/", label: "Home", icon: Home },
   { href: "/bridges", label: "Infra Directory", icon: MapPin },
+  { href: "/map", label: "Satellite Map", icon: MapIcon },
   { href: "/companies", label: "Company Rankings", icon: Trophy },
   { href: "/incidents", label: "Incident Watch", icon: AlertTriangle },
   { href: "/news", label: "Infra News", icon: Newspaper },
