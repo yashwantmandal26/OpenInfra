@@ -3,6 +3,11 @@ export interface Company {
   name: string;
   total_projects: number;
   incident_count: number;
+  founded?: number;
+  founder?: string;
+  ceo?: string;
+  headquarters?: string;
+  description?: string;
 }
 
 export interface Incident {
@@ -39,18 +44,128 @@ export interface Bridge {
 }
 
 export const COMPANIES: Company[] = [
-  { id: "c1", name: "L&T Construction", total_projects: 145, incident_count: 0 },
-  { id: "c2", name: "Afcons Infrastructure", total_projects: 92, incident_count: 1 },
-  { id: "c3", name: "Dilip Buildcon", total_projects: 225, incident_count: 4 },
-  { id: "c4", name: "HCC (Hindustan Construction Company)", total_projects: 110, incident_count: 3 },
-  { id: "c5", name: "Gammon India", total_projects: 130, incident_count: 6 },
-  { id: "c6", name: "SP Singla Constructions", total_projects: 48, incident_count: 3 },
+  { 
+    id: "c1", 
+    name: "L&T Construction", 
+    total_projects: 145, 
+    incident_count: 0,
+    founded: 1938,
+    founder: "Henning Holck-Larsen & Søren Kristian Toubro",
+    ceo: "S. N. Subrahmanyan",
+    headquarters: "Mumbai, Maharashtra",
+    description: "India's largest technology, engineering, construction, and manufacturing conglomerate with a global presence."
+  },
+  { 
+    id: "c2", 
+    name: "Afcons Infrastructure", 
+    total_projects: 92, 
+    incident_count: 1,
+    founded: 1959,
+    founder: "Rodio Foundation Engineering & Hazarat & Co",
+    ceo: "S. Paramasivan (MD)",
+    headquarters: "Mumbai, Maharashtra",
+    description: "Part of the Shapoorji Pallonji Group, specializing in extreme engineering and marine infrastructure."
+  },
+  { 
+    id: "c3", 
+    name: "Dilip Buildcon", 
+    total_projects: 225, 
+    incident_count: 4,
+    founded: 1987,
+    founder: "Dilip Suryavanshi",
+    ceo: "Dilip Suryavanshi",
+    headquarters: "Bhopal, Madhya Pradesh",
+    description: "A leading full-service EPC player in India with a strong focus on high-speed road development."
+  },
+  { 
+    id: "c4", 
+    name: "HCC (Hindustan Construction Company)", 
+    total_projects: 110, 
+    incident_count: 3,
+    founded: 1926,
+    founder: "Seth Walchand Hirachand",
+    ceo: "Arjun Dhawan (Exec VC)",
+    headquarters: "Mumbai, Maharashtra",
+    description: "Legacy infrastructure giant responsible for building India's most complex hydro and nuclear plants."
+  },
+  { 
+    id: "c5", 
+    name: "Gammon India", 
+    total_projects: 130, 
+    incident_count: 6,
+    founded: 1922,
+    founder: "John C. Gammon",
+    ceo: "Abhijit Rajan (Chairman)",
+    headquarters: "Mumbai, Maharashtra",
+    description: "One of the oldest civil engineering firms in India, known for major bridge and cooling tower projects."
+  },
+  { 
+    id: "c6", 
+    name: "SP Singla Constructions", 
+    total_projects: 48, 
+    incident_count: 3,
+    founded: 1996,
+    founder: "Sat Paul Singla",
+    ceo: "Prem Lata (Director)",
+    headquarters: "Panchkula, Haryana",
+    description: "Specialized bridge construction firm with a focus on cable-stayed and extradosed structures."
+  },
   { id: "c7", name: "NHAI / State PWD", total_projects: 800, incident_count: 22 },
-  { id: "c8", name: "KNR Constructions", total_projects: 85, incident_count: 1 },
-  { id: "c9", name: "IRB Infrastructure", total_projects: 120, incident_count: 2 },
-  { id: "c10", name: "GR Infraprojects", total_projects: 95, incident_count: 1 },
-  { id: "c11", name: "J Kumar Infraprojects", total_projects: 70, incident_count: 1 },
-  { id: "c12", name: "IVRCL", total_projects: 85, incident_count: 4 }
+  { 
+    id: "c8", 
+    name: "KNR Constructions", 
+    total_projects: 85, 
+    incident_count: 1,
+    founded: 1995,
+    founder: "K. Narasimha Reddy",
+    ceo: "K. Narasimha Reddy",
+    headquarters: "Hyderabad, Telangana",
+    description: "Infrastructure development firm specializing in roads, highways, and irrigation projects."
+  },
+  { 
+    id: "c9", 
+    name: "IRB Infrastructure", 
+    total_projects: 120, 
+    incident_count: 2,
+    founded: 1998,
+    founder: "Virendra D. Mhaiskar",
+    ceo: "Virendra D. Mhaiskar",
+    headquarters: "Mumbai, Maharashtra",
+    description: "Pioneers in the BOT (Build-Operate-Transfer) space in India's road and highway sector."
+  },
+  { 
+    id: "c10", 
+    name: "GR Infraprojects", 
+    total_projects: 95, 
+    incident_count: 1,
+    founded: 1995,
+    founder: "Gumani Ram Agarwal",
+    ceo: "Vinod Kumar Agarwal",
+    headquarters: "Udaipur, Rajasthan",
+    description: "Fast-growing EPC company with an integrated model for road and highway development."
+  },
+  { 
+    id: "c11", 
+    name: "J Kumar Infraprojects", 
+    total_projects: 70, 
+    incident_count: 1,
+    founded: 1980,
+    founder: "Jagdishkumar M. Gupta",
+    ceo: "Kamal J. Gupta (MD)",
+    headquarters: "Mumbai, Maharashtra",
+    description: "Key player in urban infrastructure, particularly metros, flyovers, and skywalks in metropolitan cities."
+  },
+  { 
+    id: "c12", 
+    name: "IVRCL", 
+    total_projects: 85, 
+    incident_count: 4,
+    founded: 1987,
+    founder: "E. Sudhir Reddy",
+    ceo: "E. Sudhir Reddy",
+    headquarters: "Hyderabad, Telangana",
+    description: "Infrastructure firm that was a major player in water and transport before facing financial restructuring."
+  }
 ];
 
 export const BRIDGES: Bridge[] = [
