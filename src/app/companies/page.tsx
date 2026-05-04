@@ -1,3 +1,4 @@
+
 "use client";
 
 import { COMPANIES } from "../data/mock-data";
@@ -13,6 +14,7 @@ import { Badge } from "@/components/ui/badge";
 import { Trophy, ShieldCheck, AlertCircle, Building2, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+import { Card, CardContent } from "@/components/ui/card";
 
 export default function CompaniesPage() {
   const sortedCompanies = [...COMPANIES].sort((a, b) => {
@@ -23,13 +25,14 @@ export default function CompaniesPage() {
   });
 
   return (
-    <div className="space-y-8 animate-in fade-in duration-500 max-w-7xl mx-auto">
-      <div className="space-y-2">
-        <h1 className="text-4xl font-black font-headline text-primary tracking-tighter">Company Accountability Rankings</h1>
-        <p className="text-muted-foreground font-medium text-lg">Ranking infrastructure firms based on incident rate and total volume of completed projects.</p>
+    <div className="space-y-8 animate-in fade-in duration-500 max-w-7xl mx-auto pb-12">
+      <div className="space-y-2 px-1">
+        <h1 className="text-3xl md:text-4xl font-black font-headline text-primary tracking-tighter">Company Accountability Rankings</h1>
+        <p className="text-muted-foreground font-medium text-base md:text-lg">Ranking infrastructure firms based on incident rate and total volume of completed projects.</p>
       </div>
 
-      <div className="bg-white rounded-[2rem] shadow-xl border border-border overflow-hidden">
+      {/* Desktop Table View */}
+      <div className="hidden lg:block bg-white rounded-[2rem] shadow-xl border border-border overflow-hidden">
         <Table>
           <TableHeader className="bg-muted/30">
             <TableRow className="hover:bg-transparent border-b border-border">
@@ -103,6 +106,62 @@ export default function CompaniesPage() {
             })}
           </TableBody>
         </Table>
+      </div>
+
+      {/* Mobile Card View */}
+      <div className="lg:hidden space-y-4">
+        {sortedCompanies.map((company, index) => {
+          const incidentRate = (company.incident_count / company.total_projects) * 100;
+          
+          return (
+            <Link key={company.id} href={`/companies/${company.id}`} className="block">
+              <Card className="border-none shadow-sm hover:shadow-md transition-all active:scale-[0.98] bg-white rounded-[2rem] overflow-hidden">
+                <CardContent className="p-6 space-y-4">
+                  <div className="flex justify-between items-start">
+                    <div className="flex items-center gap-3">
+                      <div className={cn(
+                        "w-8 h-8 rounded-xl flex items-center justify-center text-xs font-black shadow-sm",
+                        index === 0 ? "bg-yellow-100 text-yellow-700" : 
+                        index === 1 ? "bg-slate-100 text-slate-700" :
+                        index === 2 ? "bg-orange-100 text-orange-700" : "bg-muted text-muted-foreground"
+                      )}>
+                        {index + 1}
+                      </div>
+                      <h3 className="font-black text-primary text-lg">{company.name}</h3>
+                    </div>
+                    <ArrowRight className="h-5 w-5 text-muted-foreground/30" />
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-4 pt-2">
+                    <div className="space-y-1">
+                      <div className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">Projects</div>
+                      <div className="font-bold text-primary">{company.total_projects}</div>
+                    </div>
+                    <div className="space-y-1">
+                      <div className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">Incidents</div>
+                      <div className={cn("font-bold", company.incident_count > 0 ? "text-destructive" : "text-[#4CCD38]")}>
+                        {company.incident_count}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-2 pt-2 border-t border-border">
+                    <div className="flex justify-between items-center text-[10px] font-black uppercase tracking-widest">
+                      <span className="text-muted-foreground">Incident Rate</span>
+                      <span className="text-primary">{incidentRate.toFixed(1)}%</span>
+                    </div>
+                    <div className="w-full h-2 bg-muted rounded-full overflow-hidden shadow-inner">
+                      <div 
+                        className={cn("h-full", incidentRate === 0 ? "bg-[#4CCD38]" : "bg-destructive")}
+                        style={{ width: `${Math.max(incidentRate, 5)}%` }}
+                      />
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </Link>
+          );
+        })}
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
