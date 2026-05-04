@@ -77,14 +77,13 @@ export default function NewsPage() {
     article.category.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
-  // Prevent hydration errors by rendering consistent placeholder on server
   if (!mounted) return <div className="min-h-screen bg-background" />;
 
   return (
     <div className="space-y-8 animate-in fade-in duration-500 max-w-7xl mx-auto pb-12">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="space-y-1">
-          <h1 className="text-3xl md:text-4xl font-black font-headline text-primary tracking-tight">Accountability News</h1>
+          <h1 className="text-3xl md:text-4xl font-black font-headline text-primary dark:text-foreground tracking-tight">Accountability News</h1>
           <p className="text-muted-foreground font-medium">Factual reports on infrastructure failures, audits, and milestones.</p>
         </div>
         <div className="flex items-center gap-3 w-full md:w-auto">
@@ -92,12 +91,12 @@ export default function NewsPage() {
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <Input 
               placeholder="Filter audits..." 
-              className="pl-9 h-11 border-none bg-white shadow-sm"
+              className="pl-9 h-11 border-none bg-card shadow-sm"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
             />
           </div>
-          <Button variant="outline" size="sm" className="h-11 gap-2 font-black uppercase text-[10px] tracking-widest border-primary/20 bg-white" onClick={fetchNews}>
+          <Button variant="outline" size="sm" className="h-11 gap-2 font-black uppercase text-[10px] tracking-widest border-primary/20 bg-card" onClick={fetchNews}>
             <RefreshCw className={cn("h-4 w-4", loading && "animate-spin")} /> {loading ? 'Syncing...' : 'Sync Latest'}
           </Button>
         </div>
@@ -106,11 +105,11 @@ export default function NewsPage() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {loading ? (
           Array.from({ length: 4 }).map((_, i) => (
-            <Card key={i} className="animate-pulse border-none shadow-sm h-64 bg-white rounded-3xl" />
+            <Card key={i} className="animate-pulse border-none shadow-sm h-64 bg-card rounded-3xl" />
           ))
         ) : filteredNews.length > 0 ? (
           filteredNews.map((article, idx) => (
-            <Card key={idx} className="border-none shadow-sm hover:shadow-xl transition-all overflow-hidden bg-white rounded-[2rem] group">
+            <Card key={idx} className="border-none shadow-sm hover:shadow-xl transition-all overflow-hidden bg-card rounded-[2rem] group">
               <CardHeader className="pb-3 bg-muted/20">
                 <div className="flex justify-between items-start mb-3">
                   <Badge className={cn(
@@ -126,7 +125,7 @@ export default function NewsPage() {
                     {new Date(article.publishedAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}
                   </div>
                 </div>
-                <CardTitle className="text-xl font-black group-hover:text-primary transition-colors leading-tight">
+                <CardTitle className="text-xl font-black group-hover:text-primary dark:group-hover:text-foreground transition-colors leading-tight">
                   {article.title}
                 </CardTitle>
               </CardHeader>
@@ -135,12 +134,12 @@ export default function NewsPage() {
                   {article.description}
                 </p>
                 <div className="flex items-center justify-between border-t border-border pt-4">
-                  <span className="text-[10px] font-black text-primary uppercase tracking-[0.2em]">{article.source}</span>
+                  <span className="text-[10px] font-black text-primary dark:text-foreground uppercase tracking-[0.2em]">{article.source}</span>
                   <a 
                     href={article.url} 
                     target="_blank" 
                     rel="noopener noreferrer"
-                    className="text-[11px] font-black text-primary flex items-center gap-1 hover:underline underline-offset-4 decoration-2 uppercase tracking-widest"
+                    className="text-[12px] font-black text-primary dark:text-foreground flex items-center gap-1 hover:underline underline-offset-4 decoration-2 uppercase tracking-widest"
                   >
                     Read Full Source <ExternalLink className="h-3.5 w-3.5" />
                   </a>
@@ -149,14 +148,14 @@ export default function NewsPage() {
             </Card>
           ))
         ) : (
-          <div className="col-span-full text-center py-24 bg-white rounded-3xl border border-dashed border-border shadow-inner">
+          <div className="col-span-full text-center py-24 bg-card rounded-3xl border border-dashed border-border shadow-inner">
             <Newspaper className="h-16 w-16 text-muted-foreground mx-auto mb-6 opacity-20" />
             <p className="text-xl font-black text-muted-foreground uppercase tracking-widest">No matching records</p>
           </div>
         )}
       </div>
 
-      <div className="p-8 bg-white rounded-[2.5rem] border border-border shadow-sm flex items-start gap-6">
+      <div className="p-8 bg-card rounded-[2.5rem] border border-border shadow-sm flex items-start gap-6">
         <div className="h-12 w-12 rounded-2xl bg-primary/10 flex items-center justify-center shrink-0">
           <Info className="h-6 w-6 text-primary" />
         </div>

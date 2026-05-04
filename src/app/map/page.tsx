@@ -22,11 +22,11 @@ export default function MapPage() {
     <div className="min-h-screen flex flex-col gap-6 animate-in fade-in duration-500">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div className="space-y-1">
-          <h1 className="text-3xl font-black font-headline text-primary">Live Satellite Audit</h1>
+          <h1 className="text-3xl font-black font-headline text-primary dark:text-foreground">Live Satellite Audit</h1>
           <p className="text-muted-foreground text-sm">Real-time inspection of coordinates and structural integrity.</p>
         </div>
         <div className="flex gap-2 w-full sm:w-auto">
-          <Badge variant="outline" className="hidden sm:flex bg-white border-border gap-1 shadow-sm px-3 py-1">
+          <Badge variant="outline" className="hidden sm:flex bg-card border-border gap-1 shadow-sm px-3 py-1">
             <Layers className="h-3 w-3 text-primary" />
             <span className="font-bold">Telemetry Active</span>
           </Badge>
@@ -54,7 +54,7 @@ export default function MapPage() {
                     "p-4 rounded-2xl border transition-all text-left group relative overflow-hidden shrink-0 w-[240px] lg:w-full",
                     isSelected 
                       ? "bg-primary border-primary text-primary-foreground shadow-xl shadow-primary/20 scale-[1.02]" 
-                      : "bg-white border-border hover:border-primary/50 text-foreground"
+                      : "bg-card border-border hover:border-primary/50 text-foreground"
                   )}
                 >
                   <div className="flex justify-between items-start mb-2 relative z-10">
@@ -85,7 +85,7 @@ export default function MapPage() {
         </div>
 
         {/* Map View */}
-        <div className="lg:col-span-2 relative bg-white rounded-3xl border border-border overflow-hidden shadow-2xl h-[400px] lg:h-auto">
+        <div className="lg:col-span-2 relative bg-card rounded-3xl border border-border overflow-hidden shadow-2xl h-[400px] lg:h-auto">
           <iframe
             src={mapUrl}
             width="100%"
@@ -95,7 +95,7 @@ export default function MapPage() {
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
             className={cn(
-              "transition-all duration-700 brightness-95 contrast-110",
+              "transition-all duration-700 brightness-95 contrast-110 dark:brightness-[0.8] dark:contrast-[1.2]",
               selectedProject.status === 'compromised' ? "grayscale-[50%] sepia-[10%]" : "grayscale-[10%] hover:grayscale-0"
             )}
           />
@@ -116,7 +116,7 @@ export default function MapPage() {
 
         {/* Audit Pane */}
         <div className="lg:col-span-1 space-y-4">
-          <Card className="border-none shadow-xl overflow-hidden rounded-3xl bg-white">
+          <Card className="border-none shadow-xl overflow-hidden rounded-3xl bg-card">
             <div className="h-32 lg:h-44 relative group">
               <Image 
                 src={`https://picsum.photos/seed/${selectedProject.id}-real/600/400`}

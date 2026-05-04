@@ -19,8 +19,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cn } from "@/lib/utils";
 
-export default function CompanyProfilePage({ params }: { params: { id: string } }) {
-  const company = COMPANIES.find(c => c.id === params.id);
+export default async function CompanyProfilePage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const company = COMPANIES.find(c => c.id === id);
   if (!company) notFound();
 
   // Sort bridges by year descending (newest first)
@@ -31,17 +32,17 @@ export default function CompanyProfilePage({ params }: { params: { id: string } 
   
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-left-4 duration-500 max-w-7xl mx-auto">
-      <Link href="/companies" className="flex items-center gap-2 text-primary hover:underline text-xs font-black uppercase tracking-widest">
+      <Link href="/companies" className="flex items-center gap-2 text-primary dark:text-foreground hover:underline text-xs font-black uppercase tracking-widest">
         <ChevronLeft className="h-4 w-4" />
         Back to Rankings
       </Link>
 
-      <div className="flex flex-col md:flex-row items-center gap-8 p-10 bg-white rounded-[3rem] shadow-sm border border-border">
+      <div className="flex flex-col md:flex-row items-center gap-8 p-10 bg-card rounded-[3rem] shadow-sm border border-border">
         <div className="h-28 w-28 rounded-[2rem] bg-primary/5 flex items-center justify-center border border-primary/10 shadow-inner">
           <Building2 className="h-14 w-14 text-primary" />
         </div>
         <div className="flex-1 text-center md:text-left space-y-3">
-          <h1 className="text-4xl md:text-5xl font-black font-headline text-primary tracking-tighter leading-tight">{company.name}</h1>
+          <h1 className="text-4xl md:text-5xl font-black font-headline text-primary dark:text-foreground tracking-tighter leading-tight">{company.name}</h1>
           <div className="flex flex-wrap justify-center md:justify-start gap-6 text-muted-foreground font-bold text-sm">
             <div className="flex items-center gap-2">
               <History className="h-4.5 w-4.5 text-primary/60" />
@@ -67,7 +68,7 @@ export default function CompanyProfilePage({ params }: { params: { id: string } 
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <div className="lg:col-span-1 space-y-6">
-          <Card className="border-none shadow-xl rounded-[2.5rem] bg-white overflow-hidden">
+          <Card className="border-none shadow-xl rounded-[2.5rem] bg-card overflow-hidden">
             <CardHeader className="p-8 pb-4">
               <CardTitle className="text-xl font-black flex items-center gap-3">
                 <Info className="h-6 w-6 text-primary" />
@@ -86,7 +87,7 @@ export default function CompanyProfilePage({ params }: { params: { id: string } 
                   <Calendar className="h-5 w-5 text-primary" />
                   <div>
                     <div className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">Founded</div>
-                    <div className="text-sm font-black text-primary">{company.founded || "N/A"}</div>
+                    <div className="text-sm font-black text-primary dark:text-foreground">{company.founded || "N/A"}</div>
                   </div>
                 </div>
 
@@ -94,7 +95,7 @@ export default function CompanyProfilePage({ params }: { params: { id: string } 
                   <User className="h-5 w-5 text-primary" />
                   <div>
                     <div className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">Leadership / CEO</div>
-                    <div className="text-sm font-black text-primary">{company.ceo || "N/A"}</div>
+                    <div className="text-sm font-black text-primary dark:text-foreground">{company.ceo || "N/A"}</div>
                   </div>
                 </div>
 
@@ -102,21 +103,14 @@ export default function CompanyProfilePage({ params }: { params: { id: string } 
                   <MapPinned className="h-5 w-5 text-primary" />
                   <div>
                     <div className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">Headquarters</div>
-                    <div className="text-sm font-black text-primary">{company.headquarters || "N/A"}</div>
+                    <div className="text-sm font-black text-primary dark:text-foreground">{company.headquarters || "N/A"}</div>
                   </div>
                 </div>
               </div>
-
-              {company.founder && (
-                <div className="pt-4 border-t border-border">
-                  <div className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-1">Founding Visionary</div>
-                  <div className="text-sm font-bold text-primary leading-tight">{company.founder}</div>
-                </div>
-              )}
             </CardContent>
           </Card>
 
-          <Card className="border-none shadow-xl rounded-[2.5rem] bg-white overflow-hidden">
+          <Card className="border-none shadow-xl rounded-[2.5rem] bg-card overflow-hidden">
             <CardHeader className="p-8 pb-4">
               <CardTitle className="text-xl font-black flex items-center gap-3">
                 <TrendingUp className="h-6 w-6 text-secondary" />
@@ -148,11 +142,11 @@ export default function CompanyProfilePage({ params }: { params: { id: string } 
               <div className="p-6 bg-muted/40 rounded-[2rem] border border-border/50 shadow-inner">
                 <h4 className="text-[10px] font-black uppercase text-muted-foreground tracking-[0.2em] mb-3">Audit Verdict</h4>
                 {incidentRate === 0 ? (
-                  <p className="text-sm font-bold text-[#2a7a21] leading-relaxed">Flawless structural integrity maintained across monitored history.</p>
+                  <p className="text-sm font-bold text-[#4CCD38] leading-relaxed">Flawless structural integrity maintained across monitored history.</p>
                 ) : incidentRate < 5 ? (
-                  <p className="text-sm font-bold text-[#d1a31b] leading-relaxed">Minor operational discrepancies. Generally reliable execution with noted exceptions.</p>
+                  <p className="text-sm font-bold text-status-warning leading-relaxed">Minor operational discrepancies. Generally reliable execution.</p>
                 ) : (
-                  <p className="text-sm font-bold text-destructive leading-relaxed">Critical safety indicators triggered. High-risk accountability profile for new tenders.</p>
+                  <p className="text-sm font-bold text-destructive leading-relaxed">Critical safety indicators triggered. High-risk accountability profile.</p>
                 )}
               </div>
             </CardContent>
@@ -161,8 +155,8 @@ export default function CompanyProfilePage({ params }: { params: { id: string } 
 
         <div className="lg:col-span-2 space-y-6">
           <div className="flex items-center justify-between px-4">
-            <h2 className="text-3xl font-black font-headline text-primary tracking-tight">Bridge & Road Portfolio</h2>
-            <Badge variant="outline" className="border-primary/20 text-primary font-black uppercase text-[11px] tracking-widest px-4 py-1 rounded-full">
+            <h2 className="text-3xl font-black font-headline text-primary dark:text-foreground tracking-tight">Project Portfolio</h2>
+            <Badge variant="outline" className="border-primary/20 text-primary dark:text-foreground font-black uppercase text-[11px] tracking-widest px-4 py-1 rounded-full">
               {companyBridges.length} Audited Assets
             </Badge>
           </div>
@@ -173,14 +167,14 @@ export default function CompanyProfilePage({ params }: { params: { id: string } 
               
               return (
                 <Link key={bridge.id} href={`/bridges/${bridge.id}`}>
-                  <Card className="border border-border/50 shadow-sm hover:border-primary/50 hover:bg-primary/5 transition-all rounded-[2rem] group bg-white overflow-hidden">
+                  <Card className="border border-border/50 shadow-sm hover:border-primary/50 hover:bg-primary/5 dark:hover:bg-primary/10 transition-all rounded-[2rem] group bg-card overflow-hidden">
                     <CardContent className="p-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6">
                       <div className="flex items-center gap-6">
                         <div className="h-14 w-14 rounded-2xl bg-muted flex items-center justify-center font-black text-sm text-muted-foreground group-hover:bg-primary group-hover:text-white transition-all shadow-inner shrink-0">
                           {String(index + 1).padStart(2, '0')}
                         </div>
                         <div className="space-y-1.5">
-                          <div className="text-xl font-black text-primary group-hover:underline leading-tight">{bridge.name}</div>
+                          <div className="text-xl font-black text-primary dark:text-foreground group-hover:underline leading-tight">{bridge.name}</div>
                           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-bold text-muted-foreground">
                             <div className="flex items-center gap-1.5">
                               <MapPin className="h-3.5 w-3.5 text-secondary" />
@@ -198,12 +192,12 @@ export default function CompanyProfilePage({ params }: { params: { id: string } 
                         {hasIncident ? (
                           <div className="flex items-center gap-2 text-destructive font-black text-[11px] uppercase tracking-widest bg-destructive/5 px-4 py-2 rounded-full border border-destructive/10">
                             <AlertCircle className="h-4 w-4" />
-                            Incident Reported
+                            Incident
                           </div>
                         ) : (
                           <div className="flex items-center gap-2 text-[#4CCD38] font-black text-[11px] uppercase tracking-widest bg-[#4CCD38]/5 px-4 py-2 rounded-full border border-[#4CCD38]/10">
                             <CheckCircle2 className="h-4 w-4" />
-                            Operational
+                            Stable
                           </div>
                         )}
                       </div>
@@ -213,14 +207,6 @@ export default function CompanyProfilePage({ params }: { params: { id: string } 
               );
             })}
           </div>
-
-          {companyBridges.length === 0 && (
-            <div className="text-center py-28 bg-white rounded-[3rem] border border-dashed border-border shadow-inner">
-              <Building2 className="h-16 w-16 text-muted-foreground mx-auto mb-6 opacity-20" />
-              <p className="text-xl font-black text-muted-foreground uppercase tracking-widest">Portfolio Empty</p>
-              <p className="text-sm text-muted-foreground/60 mt-2 font-bold leading-relaxed">No tracked project audits available for this contractor yet.<br/>We are actively syncing government tender records.</p>
-            </div>
-          )}
         </div>
       </div>
     </div>

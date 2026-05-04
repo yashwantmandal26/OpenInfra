@@ -40,7 +40,7 @@ export default function IncidentsPage() {
           <div className="flex items-center gap-2 text-destructive font-black uppercase tracking-widest text-[10px] mb-1">
             <ShieldAlert className="h-4 w-4" /> Real-Time Accountability Watch
           </div>
-          <h1 className="text-4xl font-black font-headline text-primary tracking-tighter">Incident Watch</h1>
+          <h1 className="text-4xl font-black font-headline text-primary dark:text-foreground tracking-tighter">Incident Watch</h1>
           <p className="text-muted-foreground font-medium">Monitoring structural failures, collapses, and critical safety alerts across India.</p>
         </div>
 
@@ -48,7 +48,7 @@ export default function IncidentsPage() {
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
           <Input 
             placeholder="Search bridge, state or contractor..." 
-            className="h-14 pl-12 rounded-2xl bg-white shadow-lg border-none focus-visible:ring-primary/20"
+            className="h-14 pl-12 rounded-2xl bg-card shadow-lg border-none focus-visible:ring-primary/20"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />
@@ -61,12 +61,12 @@ export default function IncidentsPage() {
           const company = COMPANIES.find(c => c.id === bridge?.company_id);
 
           return (
-            <Card key={incident.id} className="border-none shadow-xl rounded-[2.5rem] bg-white overflow-hidden hover:scale-[1.01] transition-transform duration-300">
+            <Card key={incident.id} className="border-none shadow-xl rounded-[2.5rem] bg-card overflow-hidden hover:scale-[1.01] transition-transform duration-300">
               <div className="flex flex-col lg:flex-row">
                 <div className={cn(
                   "lg:w-20 p-8 flex items-center justify-center border-b lg:border-b-0 lg:border-r border-border",
                   incident.severity === "high" ? "bg-destructive/5" : 
-                  incident.severity === "medium" ? "bg-orange-50" : "bg-yellow-50"
+                  incident.severity === "medium" ? "bg-orange-500/10" : "bg-yellow-500/10"
                 )}>
                   <AlertTriangle className={cn(
                     "h-10 w-10",
@@ -78,7 +78,7 @@ export default function IncidentsPage() {
                 <div className="flex-1 p-8 space-y-6">
                   <div className="flex flex-wrap items-start justify-between gap-6">
                     <div className="space-y-2">
-                      <Link href={`/bridges/${bridge?.id}`} className="text-2xl font-black text-primary hover:underline leading-tight block">
+                      <Link href={`/bridges/${bridge?.id}`} className="text-2xl font-black text-primary dark:text-foreground hover:underline leading-tight block">
                         {bridge?.name}
                       </Link>
                       <div className="flex flex-wrap gap-x-6 gap-y-2 text-[11px] font-black uppercase tracking-widest text-muted-foreground/60">
@@ -118,9 +118,9 @@ export default function IncidentsPage() {
                       href={incident.source_url} 
                       target="_blank" 
                       rel="noopener noreferrer"
-                      className="text-[11px] font-black text-primary flex items-center gap-2 hover:underline uppercase tracking-[0.2em]"
+                      className="text-[12px] font-black text-primary dark:text-foreground flex items-center gap-2 hover:underline uppercase tracking-[0.2em]"
                     >
-                      <ExternalLink className="h-4 w-4" /> Verification Source
+                      <ExternalLink className="h-4 w-4" /> View Official Report
                     </a>
                     <Link href={`/bridges/${bridge?.id}`} className="text-[11px] font-black text-muted-foreground flex items-center gap-2 hover:text-primary transition-all uppercase tracking-[0.2em] group">
                       Full Asset Audit <ChevronRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
@@ -133,10 +133,9 @@ export default function IncidentsPage() {
         })}
 
         {filteredIncidents.length === 0 && (
-          <div className="text-center py-32 bg-white rounded-[3rem] border border-dashed border-border shadow-inner">
+          <div className="text-center py-32 bg-card rounded-[3rem] border border-dashed border-border shadow-inner">
             <Filter className="h-16 w-16 text-muted-foreground mx-auto mb-6 opacity-20" />
-            <p className="text-2xl text-muted-foreground font-black">No matching records found.</p>
-            <p className="text-muted-foreground/60 mt-2 font-bold">Try adjusting your search for state or company.</p>
+            <p className="text-2xl text-muted-foreground font-black uppercase tracking-widest">No matching records</p>
           </div>
         )}
       </div>
