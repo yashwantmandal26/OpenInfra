@@ -25,7 +25,7 @@ export function Navigation() {
   const pathname = usePathname();
 
   return (
-    <div className="hidden lg:flex flex-col h-full bg-white border-r border-border w-64 fixed left-0 top-0 z-50">
+    <aside className="hidden lg:flex flex-col h-full bg-white border-r border-border w-64 fixed left-0 top-0 z-50">
       <div className="p-8">
         <Link href="/" className="flex flex-col gap-1 group">
           <div className="flex items-center gap-2">
@@ -81,10 +81,10 @@ export function Navigation() {
             Search Database
           </Link>
           <div className="text-[9px] leading-relaxed text-muted-foreground/60 px-1 italic">
-            Visual verification protocol active. Public records updated monthly.
+            Visual verification active. Records updated monthly.
           </div>
         </div>
       </div>
-    </div>
+    </aside>
   );
 }
