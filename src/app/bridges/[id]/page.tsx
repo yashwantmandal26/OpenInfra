@@ -29,6 +29,15 @@ export default async function BridgeDetailPage({ params }: { params: Promise<{ i
   const delayMonths = bridge.actual_duration_months - bridge.planned_duration_months;
   const costOverrunPercent = ((bridge.actual_cost_crore - bridge.estimated_cost_crore) / bridge.estimated_cost_crore) * 100;
 
+  // Context-aware Audit Verdicts
+  const efficiencyVerdict = bridge.status === 'compromised' 
+    ? 'Critical Safety Failure' 
+    : (delayMonths > 12 ? 'Severe Delay' : (delayMonths > 0 ? 'Cadence Discrepancy' : 'Delivery Cadence OK'));
+
+  const costVerdict = bridge.status === 'compromised'
+    ? 'Structural Audit: FAILED'
+    : (costOverrunPercent > 10 ? 'High Budget Overrun' : 'Fiscal Target Met');
+
   const googleMapsSearchUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(bridge.name + ' ' + bridge.state + ' India')}`;
   const mapMode = bridge.type === 'road' ? 'm' : 'p';
   const trafficParam = bridge.type === 'road' ? '&layer=t' : '';
@@ -87,14 +96,14 @@ export default async function BridgeDetailPage({ params }: { params: Promise<{ i
         </Card>
 
         <Card className="border-none shadow-xl bg-card p-6 rounded-[2rem] space-y-3">
-          <div className="text-[11px] font-black text-muted-foreground uppercase tracking-widest">Cost Variance</div>
+          <div className="text-[11px] font-black text-muted-foreground uppercase tracking-widest">Fiscal Verdict</div>
           <div className={cn(
             "text-2xl font-black",
-            costOverrunPercent > 0 ? "text-destructive" : "text-status-success"
+            (costOverrunPercent > 0 || bridge.status === 'compromised') ? "text-destructive" : "text-status-success"
           )}>
-            {costOverrunPercent > 0 ? `+${costOverrunPercent.toFixed(1)}%` : "On Budget"}
+            {bridge.status === 'compromised' ? 'FAILED' : (costOverrunPercent > 0 ? `+${costOverrunPercent.toFixed(1)}%` : "On Budget")}
           </div>
-          <div className="text-[11px] font-bold text-muted-foreground">Audit Verdict: {costOverrunPercent > 10 ? 'High Overrun' : 'Acceptable'}</div>
+          <div className="text-[11px] font-bold text-muted-foreground">Audit: {costVerdict}</div>
         </Card>
 
         <Card className="border-none shadow-xl bg-card p-6 rounded-[2rem] space-y-3">
@@ -108,14 +117,14 @@ export default async function BridgeDetailPage({ params }: { params: Promise<{ i
         </Card>
 
         <Card className="border-none shadow-xl bg-card p-6 rounded-[2rem] space-y-3">
-          <div className="text-[11px] font-black text-muted-foreground uppercase tracking-widest">Efficiency Delay</div>
+          <div className="text-[11px] font-black text-muted-foreground uppercase tracking-widest">Efficiency Status</div>
           <div className={cn(
             "text-2xl font-black",
-            delayMonths > 0 ? "text-primary dark:text-foreground" : "text-status-success"
+            (delayMonths > 0 || bridge.status === 'compromised') ? "text-destructive" : "text-status-success"
           )}>
-            {delayMonths > 0 ? `+${delayMonths} Months` : "No Delay"}
+            {bridge.status === 'compromised' ? "CRITICAL" : (delayMonths > 0 ? `+${delayMonths} Months` : "No Delay")}
           </div>
-          <div className="text-[11px] font-bold text-muted-foreground">Delivery Cadence OK</div>
+          <div className="text-[11px] font-bold text-muted-foreground">{efficiencyVerdict}</div>
         </Card>
       </div>
 
@@ -199,12 +208,12 @@ export default async function BridgeDetailPage({ params }: { params: Promise<{ i
                         <FormattedDate date={incident.date} className="text-muted-foreground/60" />
                       </div>
                       <p className="text-[13px] font-bold leading-relaxed">{incident.description}</p>
-                      <div className="pt-3 border-t border-destructive/10">
+                      <div className="pt-3 border-t border-border">
                         <a 
                           href={incident.source_url} 
                           target="_blank" 
                           rel="noopener noreferrer"
-                          className="text-[12px] font-black text-primary dark:text-foreground hover:underline underline-offset-4 decoration-2 flex items-center gap-1.5 uppercase tracking-widest outline-none border-none focus:outline-none"
+                          className="text-[12px] font-black text-primary dark:text-foreground hover:underline underline-offset-4 decoration-2 flex items-center gap-1.5 uppercase tracking-widest"
                         >
                           View Official Report <ExternalLink className="h-3.5 w-3.5" />
                         </a>
