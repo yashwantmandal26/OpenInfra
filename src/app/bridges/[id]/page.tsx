@@ -13,16 +13,14 @@ import {
   AlertCircle,
   Map as MapIcon,
   Maximize2,
-  Camera,
   MapPin,
   TrendingUp,
-  History
+  History,
+  ExternalLink
 } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cn } from "@/lib/utils";
-import Image from "next/image";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 export default function BridgeDetailPage({ params }: { params: { id: string } }) {
   const bridge = BRIDGES.find(b => b.id === params.id);
@@ -36,21 +34,9 @@ export default function BridgeDetailPage({ params }: { params: { id: string } })
 
   const googleMapsSearchUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(bridge.name + ' ' + bridge.state + ' India')}`;
 
-  // Find a suitable placeholder image from the registry
-  const isCompromised = bridge.status === 'compromised';
-  const placeholder = (PlaceHolderImages || []).find(img => {
-    if (isCompromised && img.imageHint === 'bridge collapse') return true;
-    return bridge.name.toLowerCase().includes(img.description.toLowerCase()) || 
-           img.description.toLowerCase().includes(bridge.name.toLowerCase()) ||
-           img.imageHint === bridge.real_image_hint;
-  }) || (PlaceHolderImages && PlaceHolderImages[0]) || { 
-    imageUrl: 'https://picsum.photos/seed/default-bridge/600/400', 
-    imageHint: 'bridge construction' 
-  };
-
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-right-4 duration-500 max-w-7xl mx-auto">
-      <Link href="/bridges" className="flex items-center gap-2 text-primary hover:underline text-sm font-black uppercase tracking-widest">
+      <Link href="/bridges" className="flex items-center gap-2 text-primary hover:underline text-xs font-black uppercase tracking-widest">
         <ChevronLeft className="h-4 w-4" />
         Back to Directory
       </Link>
@@ -58,14 +44,14 @@ export default function BridgeDetailPage({ params }: { params: { id: string } })
       <div className="flex flex-col lg:flex-row justify-between items-start gap-6 bg-white p-8 rounded-[2.5rem] shadow-sm border border-border">
         <div className="space-y-4">
           <div className="flex flex-wrap gap-2">
-            <Badge variant="outline" className="bg-primary/5 text-primary border-primary/20 font-black uppercase text-[10px] tracking-widest">
+            <Badge variant="outline" className="bg-primary/5 text-primary border-primary/20 font-black uppercase text-[11px] tracking-widest">
               {bridge.state}
             </Badge>
-            <Badge variant={bridge.status === 'compromised' ? 'destructive' : 'secondary'} className="font-black uppercase text-[10px] tracking-widest">
+            <Badge variant={bridge.status === 'compromised' ? 'destructive' : 'secondary'} className="font-black uppercase text-[11px] tracking-widest">
               {bridge.status === 'compromised' ? 'Structural Alert' : `Completed ${bridge.completion_year}`}
             </Badge>
           </div>
-          <h1 className="text-5xl font-black font-headline text-primary tracking-tighter leading-tight">{bridge.name}</h1>
+          <h1 className="text-4xl md:text-5xl font-black font-headline text-primary tracking-tighter leading-tight">{bridge.name}</h1>
           <div className="flex items-center gap-6 text-muted-foreground font-bold text-sm">
             <div className="flex items-center gap-1.5">
               {bridge.type === 'bridge' ? <Waves className="h-4 w-4" /> : <MapIcon className="h-4 w-4" />}
@@ -83,7 +69,7 @@ export default function BridgeDetailPage({ params }: { params: { id: string } })
             <Building2 className="h-8 w-8 text-primary" />
           </div>
           <div>
-            <div className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Builder</div>
+            <div className="text-[11px] font-black text-muted-foreground uppercase tracking-[0.2em]">Builder</div>
             <Link href={`/companies/${company?.id}`} className="text-xl font-black text-primary hover:underline block">
               {company?.name}
             </Link>
@@ -95,18 +81,18 @@ export default function BridgeDetailPage({ params }: { params: { id: string } })
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <Card className="border-none shadow-xl bg-white p-6 rounded-[2rem] space-y-3">
           <div className="flex items-center justify-between">
-            <div className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">Total Investment</div>
+            <div className="text-[11px] font-black text-muted-foreground uppercase tracking-widest">Total Investment</div>
             <IndianRupee className="h-4 w-4 text-primary opacity-30" />
           </div>
           <div className="text-3xl font-black text-primary">₹{bridge.actual_cost_crore} Cr</div>
-          <div className="text-[10px] font-bold text-muted-foreground bg-muted/50 px-2 py-1 rounded-md inline-block">
+          <div className="text-[11px] font-bold text-muted-foreground bg-muted/50 px-2.5 py-1 rounded-md inline-block">
             Estimated: ₹{bridge.estimated_cost_crore} Cr
           </div>
         </Card>
 
         <Card className="border-none shadow-xl bg-white p-6 rounded-[2rem] space-y-3">
           <div className="flex items-center justify-between">
-            <div className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">Cost Variance</div>
+            <div className="text-[11px] font-black text-muted-foreground uppercase tracking-widest">Cost Variance</div>
             <TrendingUp className={cn("h-4 w-4 opacity-30", costOverrunPercent > 0 ? "text-destructive" : "text-[#4CCD38]")} />
           </div>
           <div className={cn(
@@ -115,25 +101,25 @@ export default function BridgeDetailPage({ params }: { params: { id: string } })
           )}>
             {costOverrunPercent > 0 ? `+${costOverrunPercent.toFixed(1)}%` : "On Budget"}
           </div>
-          <div className="text-[10px] font-bold text-muted-foreground">Budget Audit Verdict</div>
+          <div className="text-[11px] font-bold text-muted-foreground">Budget Audit Verdict</div>
         </Card>
 
         <Card className="border-none shadow-xl bg-white p-6 rounded-[2rem] space-y-3">
           <div className="flex items-center justify-between">
-            <div className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">Project Timeline</div>
+            <div className="text-[11px] font-black text-muted-foreground uppercase tracking-widest">Project Timeline</div>
             <History className="h-4 w-4 text-primary opacity-30" />
           </div>
-          <div className="text-4xl md:text-5xl font-black text-primary tracking-tighter">
+          <div className="text-2xl md:text-3xl font-black text-primary tracking-tighter">
             {bridge.start_year} — {bridge.completion_year}
           </div>
-          <div className="text-[10px] font-bold text-muted-foreground bg-muted/50 px-2 py-1 rounded-md inline-block">
+          <div className="text-[11px] font-bold text-muted-foreground bg-muted/50 px-2.5 py-1 rounded-md inline-block">
             Construction: {bridge.actual_duration_months} Months
           </div>
         </Card>
 
         <Card className="border-none shadow-xl bg-white p-6 rounded-[2rem] space-y-3">
           <div className="flex items-center justify-between">
-            <div className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">Efficiency Delay</div>
+            <div className="text-[11px] font-black text-muted-foreground uppercase tracking-widest">Efficiency Delay</div>
             <AlertCircle className={cn("h-4 w-4 opacity-30", delayMonths > 0 ? "text-primary" : "text-[#4CCD38]")} />
           </div>
           <div className={cn(
@@ -142,7 +128,7 @@ export default function BridgeDetailPage({ params }: { params: { id: string } })
           )}>
             {delayMonths > 0 ? `+${delayMonths} Mo` : "No Delay"}
           </div>
-          <div className="text-[10px] font-bold text-muted-foreground">Cadence Assessment</div>
+          <div className="text-[11px] font-bold text-muted-foreground">Cadence Assessment</div>
         </Card>
       </div>
 
@@ -154,12 +140,7 @@ export default function BridgeDetailPage({ params }: { params: { id: string } })
               Satellite Visual Verification
             </CardTitle>
             <div className="flex gap-2">
-              <a href={googleMapsSearchUrl} target="_blank" rel="noopener noreferrer">
-                <Button variant="outline" size="sm" className="text-[10px] font-black uppercase border-primary/20">
-                  <MapPin className="h-3 w-3 mr-1" /> View in Google Maps
-                </Button>
-              </a>
-              <Link href="/map" className="text-xs text-primary font-black hover:underline flex items-center gap-1 uppercase tracking-widest bg-primary/5 px-3 py-1.5 rounded-lg">
+              <Link href="/map" className="text-xs text-primary font-black hover:underline flex items-center gap-1 uppercase tracking-widest bg-primary/5 px-4 py-2 rounded-xl">
                 Full Audit <Maximize2 className="h-4 w-4" />
               </Link>
             </div>
@@ -180,76 +161,86 @@ export default function BridgeDetailPage({ params }: { params: { id: string } })
             </div>
             
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              <div className="p-4 bg-muted/30 rounded-2xl space-y-1">
-                <div className="text-[10px] text-muted-foreground font-black uppercase tracking-widest">Latitude</div>
-                <div className="text-sm font-mono font-bold">{bridge.lat.toFixed(5)}</div>
+              <div className="p-4 bg-muted/30 rounded-2xl space-y-1 text-center md:text-left">
+                <div className="text-[11px] text-muted-foreground font-black uppercase tracking-widest">Latitude</div>
+                <div className="text-xs font-mono font-bold">{bridge.lat.toFixed(5)}</div>
               </div>
-              <div className="p-4 bg-muted/30 rounded-2xl space-y-1">
-                <div className="text-[10px] text-muted-foreground font-black uppercase tracking-widest">Longitude</div>
-                <div className="text-sm font-mono font-bold">{bridge.lng.toFixed(5)}</div>
+              <div className="p-4 bg-muted/30 rounded-2xl space-y-1 text-center md:text-left">
+                <div className="text-[11px] text-muted-foreground font-black uppercase tracking-widest">Longitude</div>
+                <div className="text-xs font-mono font-bold">{bridge.lng.toFixed(5)}</div>
               </div>
-              <div className="p-4 bg-muted/30 rounded-2xl space-y-1">
-                <div className="text-[10px] text-muted-foreground font-black uppercase tracking-widest">Visual Health</div>
+              <div className="p-4 bg-muted/30 rounded-2xl space-y-1 text-center md:text-left">
+                <div className="text-[11px] text-muted-foreground font-black uppercase tracking-widest">Visual Health</div>
                 <div className={cn(
-                  "text-sm font-bold",
+                  "text-xs font-bold",
                   bridge.status === 'compromised' ? "text-destructive" : "text-[#4CCD38]"
                 )}>
                   {bridge.status === 'compromised' ? "Compromised" : "Operational"}
                 </div>
               </div>
-              <div className="p-4 bg-muted/30 rounded-2xl space-y-1">
-                <div className="text-[10px] text-muted-foreground font-black uppercase tracking-widest">Precision</div>
-                <div className="text-sm font-bold">100% Audit</div>
+              <div className="p-4 bg-muted/30 rounded-2xl space-y-1 text-center md:text-left">
+                <div className="text-[11px] text-muted-foreground font-black uppercase tracking-widest">Precision</div>
+                <div className="text-xs font-bold">100% Audit</div>
               </div>
             </div>
           </CardContent>
         </Card>
 
-        <Card className="border-none shadow-xl rounded-[2.5rem] overflow-hidden bg-white">
-          <CardHeader className="p-8 pb-4">
-            <CardTitle className="text-xl font-black flex items-center gap-3">
-              <Camera className="h-6 w-6 text-destructive" />
-              Field Evidence
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="p-8 pt-4 space-y-6">
-            <div className="relative aspect-[4/3] rounded-[2rem] overflow-hidden group">
-              <Image 
-                src={placeholder.imageUrl} 
-                fill 
-                alt="Infrastructure Field View" 
-                className="object-cover group-hover:scale-105 transition-transform duration-700"
-                data-ai-hint={placeholder.imageHint}
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-              <div className="absolute bottom-4 left-4 text-white text-[10px] font-black uppercase tracking-widest opacity-80">
-                Ground Reality Audit
+        <div className="space-y-6">
+          <Card className="border-none shadow-xl rounded-[2.5rem] overflow-hidden bg-primary text-primary-foreground group hover:scale-[1.02] transition-transform duration-300">
+            <CardContent className="p-8 space-y-6">
+              <div className="h-16 w-16 rounded-2xl bg-white/10 flex items-center justify-center mb-2">
+                <MapPin className="h-8 w-8 text-white" />
               </div>
-            </div>
+              <div className="space-y-2">
+                <h3 className="text-2xl font-black leading-tight">Explore Ground Reality on Google Maps</h3>
+                <p className="text-sm text-primary-foreground/70 font-medium">
+                  Verify current traffic, latest user photos, and community reviews for {bridge.name} in real-time.
+                </p>
+              </div>
+              <a 
+                href={googleMapsSearchUrl} 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="block"
+              >
+                <Button className="w-full h-14 bg-white text-primary hover:bg-white/90 rounded-2xl font-black uppercase tracking-widest gap-2 text-xs">
+                  Launch Google Maps <ExternalLink className="h-4 w-4" />
+                </Button>
+              </a>
+            </CardContent>
+          </Card>
 
-            <div className="space-y-4 pt-4 border-t">
-               <h4 className="text-[10px] font-black uppercase text-muted-foreground tracking-[0.2em]">Accountability Log</h4>
-               {bridgeIncidents.length > 0 ? (
+          <Card className="border-none shadow-xl rounded-[2.5rem] overflow-hidden bg-white">
+            <CardHeader className="p-8 pb-4">
+              <CardTitle className="text-xl font-black flex items-center gap-3">
+                <AlertCircle className="h-6 w-6 text-destructive" />
+                Accountability Log
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="p-8 pt-4 space-y-6">
+              {bridgeIncidents.length > 0 ? (
                 <div className="space-y-4">
                   {bridgeIncidents.map(incident => (
                     <div key={incident.id} className="p-5 bg-destructive/5 border border-destructive/10 rounded-3xl space-y-3">
                       <div className="flex justify-between items-start">
-                        <Badge variant="destructive" className="capitalize font-black text-[9px] px-2 py-0.5">{incident.type}</Badge>
-                        <div className="text-[10px] text-muted-foreground font-black">{new Date(incident.date).toLocaleDateString()}</div>
+                        <Badge variant="destructive" className="capitalize font-black text-[10px] px-2 py-0.5">{incident.type}</Badge>
+                        <div className="text-[11px] text-muted-foreground font-black">{new Date(incident.date).toLocaleDateString()}</div>
                       </div>
-                      <p className="text-xs font-bold leading-relaxed">{incident.description}</p>
+                      <p className="text-sm font-bold leading-relaxed">{incident.description}</p>
                     </div>
                   ))}
                 </div>
               ) : (
-                <div className="text-center py-10 bg-[#4CCD38]/5 rounded-3xl border border-[#4CCD38]/10">
+                <div className="text-center py-12 bg-[#4CCD38]/5 rounded-3xl border border-[#4CCD38]/10">
                   <CheckCircle2 className="h-12 w-12 text-[#4CCD38] mx-auto mb-4 opacity-40" />
                   <p className="text-xs font-black text-muted-foreground uppercase tracking-widest">Structural Compliance OK</p>
+                  <p className="text-[11px] text-muted-foreground/60 mt-1">No reported incidents for this asset.</p>
                 </div>
               )}
-            </div>
-          </CardContent>
-        </Card>
+            </CardContent>
+          </Card>
+        </div>
       </div>
     </div>
   );
