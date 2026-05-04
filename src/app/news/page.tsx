@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Newspaper, ExternalLink, Calendar, AlertCircle, RefreshCw, Info, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { cn } from "@/lib/utils";
 
 // Realistic News Categories for Infrastructure
 interface NewsArticle {
@@ -25,7 +26,6 @@ export default function NewsPage() {
   const fetchNews = async () => {
     setLoading(true);
     // In a production app, use GNews or NewsAPI here with a search for "India Infrastructure"
-    // Example: fetch(`https://gnews.io/api/v4/search?q=India+Infrastructure&token=YOUR_API_KEY`)
     
     const mockNews: NewsArticle[] = [
       {
