@@ -8,9 +8,7 @@ import {
   AlertTriangle, 
   Trophy, 
   Search,
-  LayoutDashboard,
   Newspaper,
-  Map as MapIcon,
   ShieldCheck
 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -18,7 +16,6 @@ import { cn } from "@/lib/utils";
 const navItems = [
   { href: "/", label: "Dashboard", icon: Home },
   { href: "/bridges", label: "Infra Directory", icon: MapPin },
-  { href: "/map", label: "Satellite Map", icon: MapIcon },
   { href: "/companies", label: "Accountability", icon: Trophy },
   { href: "/incidents", label: "Incident Watch", icon: AlertTriangle },
   { href: "/news", label: "Infra News", icon: Newspaper },
@@ -84,7 +81,7 @@ export function Navigation() {
             Search Database
           </Link>
           <div className="text-[9px] leading-relaxed text-muted-foreground/60 px-1 italic">
-            Visual verification protocol active. Satellite data updated monthly.
+            Visual verification protocol active. Public records updated monthly.
           </div>
         </div>
       </div>
