@@ -2,33 +2,45 @@
   "placeholderImages": [
     {
       "id": "bridge-field-1",
-      "description": "Mahatma Gandhi Setu Field View",
+      "description": "Mahatma Gandhi Setu",
       "imageUrl": "https://picsum.photos/seed/mg-setu-1/600/400",
       "imageHint": "bridge construction"
     },
     {
       "id": "bridge-field-2",
-      "description": "Atal Setu Field View",
+      "description": "Atal Setu (MTHL)",
       "imageUrl": "https://picsum.photos/seed/atal-setu-field/600/400",
-      "imageHint": "modern bridge"
+      "imageHint": "atal setu bridge"
     },
     {
       "id": "bridge-field-3",
-      "description": "Chenab Bridge Construction",
+      "description": "Chenab Rail Bridge",
       "imageUrl": "https://picsum.photos/seed/chenab-arch/600/400",
-      "imageHint": "arch bridge"
+      "imageHint": "chenab railway bridge"
     },
     {
       "id": "road-field-1",
-      "description": "Expressway Field View",
+      "description": "Expressway",
       "imageUrl": "https://picsum.photos/seed/expressway-view/600/400",
-      "imageHint": "highway road"
+      "imageHint": "expressway"
     },
     {
       "id": "broken-bridge-1",
-      "description": "Collapsed Bridge Evidence",
+      "description": "Structural Failure Evidence",
       "imageUrl": "https://picsum.photos/seed/broken-bridge/600/400",
       "imageHint": "bridge collapse"
+    },
+    {
+      "id": "bandra-worli",
+      "description": "Bandra-Worli Sea Link",
+      "imageUrl": "https://picsum.photos/seed/sea-link/600/400",
+      "imageHint": "bandra worli sea link"
+    },
+    {
+      "id": "signature-delhi",
+      "description": "Signature Bridge Delhi",
+      "imageUrl": "https://picsum.photos/seed/signature/600/400",
+      "imageHint": "signature bridge delhi"
     }
   ]
 }
