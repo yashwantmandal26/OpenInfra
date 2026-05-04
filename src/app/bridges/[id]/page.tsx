@@ -12,7 +12,6 @@ import {
   CheckCircle2,
   AlertCircle,
   Map as MapIcon,
-  Maximize2,
   MapPin,
   TrendingUp,
   History,
@@ -109,7 +108,7 @@ export default function BridgeDetailPage({ params }: { params: { id: string } })
             <div className="text-[11px] font-black text-muted-foreground uppercase tracking-widest">Project Timeline</div>
             <History className="h-4 w-4 text-primary opacity-30" />
           </div>
-          <div className="text-xl md:text-2xl font-black text-primary tracking-tighter">
+          <div className="text-xl font-black text-primary tracking-tighter">
             {bridge.start_year} — {bridge.completion_year}
           </div>
           <div className="text-[11px] font-bold text-muted-foreground bg-muted/50 px-2.5 py-1 rounded-md inline-block">
@@ -217,12 +216,24 @@ export default function BridgeDetailPage({ params }: { params: { id: string } })
               {bridgeIncidents.length > 0 ? (
                 <div className="space-y-4">
                   {bridgeIncidents.map(incident => (
-                    <div key={incident.id} className="p-5 bg-destructive/5 border border-destructive/10 rounded-3xl space-y-3">
-                      <div className="flex justify-between items-start">
-                        <Badge variant="destructive" className="capitalize font-black text-[10px] px-2 py-0.5">{incident.type}</Badge>
-                        <div className="text-[11px] text-muted-foreground font-black">{new Date(incident.date).toLocaleDateString()}</div>
+                    <div key={incident.id} className="p-5 bg-destructive/5 border border-destructive/10 rounded-3xl space-y-4">
+                      <div className="space-y-3">
+                        <div className="flex justify-between items-start">
+                          <Badge variant="destructive" className="capitalize font-black text-[10px] px-2 py-0.5">{incident.type}</Badge>
+                          <div className="text-[11px] text-muted-foreground font-black">{new Date(incident.date).toLocaleDateString()}</div>
+                        </div>
+                        <p className="text-sm font-bold leading-relaxed">{incident.description}</p>
                       </div>
-                      <p className="text-sm font-bold leading-relaxed">{incident.description}</p>
+                      <div className="pt-2 border-t border-destructive/10">
+                        <a 
+                          href={incident.source_url} 
+                          target="_blank" 
+                          rel="noopener noreferrer"
+                          className="text-[10px] font-black text-primary hover:text-primary/80 flex items-center gap-1.5 uppercase tracking-widest"
+                        >
+                          View Official Report <ExternalLink className="h-3 w-3" />
+                        </a>
+                      </div>
                     </div>
                   ))}
                 </div>
