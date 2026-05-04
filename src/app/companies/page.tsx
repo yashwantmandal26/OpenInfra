@@ -23,22 +23,22 @@ export default function CompaniesPage() {
   });
 
   return (
-    <div className="space-y-8 animate-in fade-in duration-500">
-      <div className="space-y-1">
-        <h1 className="text-3xl font-bold font-headline text-primary">Company Accountability Rankings</h1>
-        <p className="text-muted-foreground">Ranking firms based on incident rate and total volume of completed projects.</p>
+    <div className="space-y-8 animate-in fade-in duration-500 max-w-7xl mx-auto">
+      <div className="space-y-2">
+        <h1 className="text-4xl font-black font-headline text-primary tracking-tighter">Company Accountability Rankings</h1>
+        <p className="text-muted-foreground font-medium text-lg">Ranking infrastructure firms based on incident rate and total volume of completed projects.</p>
       </div>
 
-      <div className="bg-white rounded-xl shadow-sm border border-border overflow-hidden">
+      <div className="bg-white rounded-[2rem] shadow-xl border border-border overflow-hidden">
         <Table>
           <TableHeader className="bg-muted/30">
-            <TableRow>
-              <TableHead className="w-[80px]">Rank</TableHead>
-              <TableHead>Company Name</TableHead>
-              <TableHead className="text-center">Total Projects</TableHead>
-              <TableHead className="text-center">Incidents</TableHead>
-              <TableHead className="text-center">Incident Rate</TableHead>
-              <TableHead className="text-right">Actions</TableHead>
+            <TableRow className="hover:bg-transparent border-b border-border">
+              <TableHead className="w-[100px] py-6 font-black uppercase text-[11px] tracking-widest text-center">Rank</TableHead>
+              <TableHead className="py-6 font-black uppercase text-[11px] tracking-widest">Company Name</TableHead>
+              <TableHead className="text-center py-6 font-black uppercase text-[11px] tracking-widest">Total Projects</TableHead>
+              <TableHead className="text-center py-6 font-black uppercase text-[11px] tracking-widest">Incidents</TableHead>
+              <TableHead className="text-center py-6 font-black uppercase text-[11px] tracking-widest">Incident Rate</TableHead>
+              <TableHead className="text-right py-6 font-black uppercase text-[11px] tracking-widest pr-8">Actions</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -46,51 +46,56 @@ export default function CompaniesPage() {
               const incidentRate = (company.incident_count / company.total_projects) * 100;
               
               return (
-                <TableRow key={company.id} className="group transition-colors hover:bg-muted/10">
-                  <TableCell className="font-bold">
+                <TableRow key={company.id} className="group transition-all duration-300 hover:bg-primary/[0.02]">
+                  <TableCell className="py-6">
                     <div className={cn(
-                      "w-8 h-8 rounded-full flex items-center justify-center text-xs",
-                      index === 0 ? "bg-yellow-100 text-yellow-700" : 
-                      index === 1 ? "bg-slate-200 text-slate-700" :
-                      index === 2 ? "bg-orange-100 text-orange-700" : "bg-muted text-muted-foreground"
+                      "w-10 h-10 rounded-2xl flex items-center justify-center text-sm font-black mx-auto shadow-sm",
+                      index === 0 ? "bg-yellow-100 text-yellow-700 ring-2 ring-yellow-200" : 
+                      index === 1 ? "bg-slate-100 text-slate-700 ring-2 ring-slate-200" :
+                      index === 2 ? "bg-orange-100 text-orange-700 ring-2 ring-orange-200" : "bg-muted/50 text-muted-foreground"
                     )}>
                       {index + 1}
                     </div>
                   </TableCell>
-                  <TableCell className="font-semibold">
-                    <div className="flex items-center gap-2">
-                      <Building2 className="h-4 w-4 text-primary" />
-                      {company.name}
-                    </div>
+                  <TableCell className="p-0">
+                    <Link 
+                      href={`/companies/${company.id}`} 
+                      className="flex items-center gap-3 px-4 py-6 font-black text-primary hover:text-primary/80 transition-colors h-full w-full group/link"
+                    >
+                      <div className="h-8 w-8 rounded-lg bg-muted flex items-center justify-center group-hover/link:bg-primary/10 transition-colors">
+                        <Building2 className="h-4 w-4" />
+                      </div>
+                      <span className="group-hover/link:underline underline-offset-4 decoration-2">{company.name}</span>
+                    </Link>
                   </TableCell>
-                  <TableCell className="text-center font-medium">
+                  <TableCell className="text-center font-bold text-base text-muted-foreground">
                     {company.total_projects}
                   </TableCell>
                   <TableCell className="text-center">
                     {company.incident_count > 0 ? (
-                      <Badge variant="destructive" className="bg-destructive/10 text-destructive border-none">
+                      <Badge variant="destructive" className="bg-destructive/10 text-destructive border-none font-black text-[10px] uppercase px-3 py-1">
                         {company.incident_count} reported
                       </Badge>
                     ) : (
-                      <Badge className="bg-[#4CCD38]/10 text-[#4CCD38] border-none">
+                      <Badge className="bg-[#4CCD38]/10 text-[#4CCD38] border-none font-black text-[10px] uppercase px-3 py-1">
                         None
                       </Badge>
                     )}
                   </TableCell>
                   <TableCell className="text-center">
-                    <div className="flex items-center justify-center gap-2">
-                      <div className="w-16 h-1.5 bg-muted rounded-full overflow-hidden">
+                    <div className="flex flex-col items-center gap-1.5">
+                      <div className="w-24 h-2 bg-muted rounded-full overflow-hidden shadow-inner">
                         <div 
-                          className={cn("h-full", incidentRate === 0 ? "bg-[#4CCD38]" : "bg-destructive")}
-                          style={{ width: `${Math.max(incidentRate, 5)}%` }}
+                          className={cn("h-full transition-all duration-1000", incidentRate === 0 ? "bg-[#4CCD38]" : "bg-destructive")}
+                          style={{ width: `${Math.max(incidentRate, 2)}%` }}
                         />
                       </div>
-                      <span className="text-xs font-bold">{incidentRate.toFixed(1)}%</span>
+                      <span className="text-[11px] font-black text-primary tracking-tighter">{incidentRate.toFixed(1)}%</span>
                     </div>
                   </TableCell>
-                  <TableCell className="text-right">
-                    <Link href={`/companies/${company.id}`} className="inline-flex items-center gap-1 text-primary hover:underline font-bold text-sm">
-                      Profile <ArrowRight className="h-3 w-3" />
+                  <TableCell className="text-right pr-8">
+                    <Link href={`/companies/${company.id}`} className="inline-flex items-center gap-2 text-primary font-black text-xs uppercase tracking-widest hover:gap-3 transition-all">
+                      Profile <ArrowRight className="h-4 w-4" />
                     </Link>
                   </TableCell>
                 </TableRow>
@@ -101,27 +106,33 @@ export default function CompaniesPage() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="p-4 bg-[#4CCD38]/10 rounded-xl border border-[#4CCD38]/20 flex items-start gap-4">
-          <ShieldCheck className="h-8 w-8 text-[#4CCD38] shrink-0" />
+        <div className="p-6 bg-white rounded-[2rem] border border-border shadow-sm flex items-start gap-4 hover:shadow-md transition-all">
+          <div className="h-12 w-12 rounded-2xl bg-[#4CCD38]/10 flex items-center justify-center shrink-0">
+            <ShieldCheck className="h-6 w-6 text-[#4CCD38]" />
+          </div>
           <div>
-            <h4 className="font-bold text-sm text-[#4CCD38]">Gold Standard</h4>
-            <p className="text-xs text-[#2a7a21] mt-1">Companies with 0% incident rate across their portfolio are highlighted as safe builders.</p>
+            <h4 className="font-black text-xs uppercase tracking-widest text-[#4CCD38] mb-1">Gold Standard</h4>
+            <p className="text-xs text-muted-foreground leading-relaxed font-bold">Companies with 0% incident rate are highlighted as premium safe builders for public assets.</p>
           </div>
         </div>
         
-        <div className="p-4 bg-primary/10 rounded-xl border border-primary/20 flex items-start gap-4">
-          <Trophy className="h-8 w-8 text-primary shrink-0" />
+        <div className="p-6 bg-white rounded-[2rem] border border-border shadow-sm flex items-start gap-4 hover:shadow-md transition-all">
+          <div className="h-12 w-12 rounded-2xl bg-primary/10 flex items-center justify-center shrink-0">
+            <Trophy className="h-6 w-6 text-primary" />
+          </div>
           <div>
-            <h4 className="font-bold text-sm text-primary">Volume Leaders</h4>
-            <p className="text-xs text-primary/70 mt-1">Rankings also account for the total volume of work completed, proving consistent operational scale.</p>
+            <h4 className="font-black text-xs uppercase tracking-widest text-primary mb-1">Scale Leaders</h4>
+            <p className="text-xs text-muted-foreground leading-relaxed font-bold">Rankings weight both failure rate and total project volume to prove consistent operational excellence.</p>
           </div>
         </div>
 
-        <div className="p-4 bg-destructive/10 rounded-xl border border-destructive/20 flex items-start gap-4">
-          <AlertCircle className="h-8 w-8 text-destructive shrink-0" />
+        <div className="p-6 bg-white rounded-[2rem] border border-border shadow-sm flex items-start gap-4 hover:shadow-md transition-all">
+          <div className="h-12 w-12 rounded-2xl bg-destructive/10 flex items-center justify-center shrink-0">
+            <AlertCircle className="h-6 w-6 text-destructive" />
+          </div>
           <div>
-            <h4 className="font-bold text-sm text-destructive">Accountability Notice</h4>
-            <p className="text-xs text-destructive/70 mt-1">Incident rates are calculated based on publicly verified data. Past incidents impact current rankings.</p>
+            <h4 className="font-black text-xs uppercase tracking-widest text-destructive mb-1">Audit Protocol</h4>
+            <p className="text-xs text-muted-foreground leading-relaxed font-bold">Incident rates are calculated based on publicly verified collapses and structural maintenance alerts.</p>
           </div>
         </div>
       </div>
