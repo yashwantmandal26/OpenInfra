@@ -1,4 +1,3 @@
-
 export interface Company {
   id: string;
   name: string;
@@ -9,7 +8,7 @@ export interface Company {
 export interface Incident {
   id: string;
   bridge_id: string;
-  type: "collapse" | "damage" | "closure";
+  type: "collapse" | "damage" | "closure" | "deterioration";
   date: string;
   description: string;
   severity: "low" | "medium" | "high";
@@ -19,8 +18,9 @@ export interface Incident {
 export interface Bridge {
   id: string;
   name: string;
+  type: "bridge" | "road";
   state: string;
-  river: string;
+  river?: string;
   start_year: number;
   completion_year: number;
   planned_duration_months: number;
@@ -51,6 +51,7 @@ export const BRIDGES: Bridge[] = [
   {
     id: "b1",
     name: "Atal Setu (MTHL)",
+    type: "bridge",
     state: "Maharashtra",
     river: "Thane Creek",
     start_year: 2018,
@@ -63,8 +64,23 @@ export const BRIDGES: Bridge[] = [
     company_id: "c1"
   },
   {
+    id: "r1",
+    name: "Samruddhi Mahamarg (Section 1)",
+    type: "road",
+    state: "Maharashtra",
+    start_year: 2019,
+    completion_year: 2022,
+    planned_duration_months: 36,
+    actual_duration_months: 40,
+    estimated_cost_crore: 5000,
+    actual_cost_crore: 5500,
+    status: "completed",
+    company_id: "c3"
+  },
+  {
     id: "b2",
     name: "Chenab Bridge",
+    type: "bridge",
     state: "Jammu & Kashmir",
     river: "Chenab",
     start_year: 2004,
@@ -77,114 +93,16 @@ export const BRIDGES: Bridge[] = [
     company_id: "c2"
   },
   {
-    id: "b3",
-    name: "Bandra-Worli Sea Link",
-    state: "Maharashtra",
-    river: "Mahim Bay",
-    start_year: 2000,
-    completion_year: 2009,
-    planned_duration_months: 60,
-    actual_duration_months: 108,
-    estimated_cost_crore: 660,
-    actual_cost_crore: 1600,
-    status: "completed",
-    company_id: "c4"
-  },
-  {
-    id: "b4",
-    name: "Bogibeel Bridge",
-    state: "Assam",
-    river: "Brahmaputra",
-    start_year: 2002,
-    completion_year: 2018,
-    planned_duration_months: 72,
-    actual_duration_months: 192,
-    estimated_cost_crore: 1767,
-    actual_cost_crore: 5900,
-    status: "completed",
-    company_id: "c4"
-  },
-  {
-    id: "b5",
-    name: "Dhola-Sadiya Bridge",
-    state: "Assam",
-    river: "Lohit",
-    start_year: 2011,
-    completion_year: 2017,
-    planned_duration_months: 60,
-    actual_duration_months: 72,
-    estimated_cost_crore: 876,
-    actual_cost_crore: 950,
-    status: "completed",
-    company_id: "c3"
-  },
-  {
-    id: "b6",
-    name: "Mahatma Gandhi Setu (Redevelopment)",
-    state: "Bihar",
-    river: "Ganga",
-    start_year: 2017,
-    completion_year: 2022,
-    planned_duration_months: 42,
-    actual_duration_months: 60,
-    estimated_cost_crore: 1742,
-    actual_cost_crore: 1900,
-    status: "completed",
-    company_id: "c2"
-  },
-  {
-    id: "b7",
-    name: "Vidyasagar Setu",
-    state: "West Bengal",
-    river: "Hooghly",
-    start_year: 1978,
-    completion_year: 1992,
-    planned_duration_months: 84,
-    actual_duration_months: 168,
-    estimated_cost_crore: 6.8,
-    actual_cost_crore: 388,
-    status: "completed",
-    company_id: "c5"
-  },
-  {
-    id: "b8",
-    name: "Pamban Bridge (Vertical Lift)",
-    state: "Tamil Nadu",
-    river: "Palk Strait",
-    start_year: 2019,
-    completion_year: 2024,
-    planned_duration_months: 24,
-    actual_duration_months: 60,
-    estimated_cost_crore: 250,
-    actual_cost_crore: 535,
-    status: "completed",
-    company_id: "c2"
-  },
-  {
-    id: "b9",
-    name: "Narmada Bridge (3rd Bridge)",
-    state: "Gujarat",
-    river: "Narmada",
-    start_year: 2014,
-    completion_year: 2017,
+    id: "r2",
+    name: "Purvanchal Expressway",
+    type: "road",
+    state: "Uttar Pradesh",
+    start_year: 2018,
+    completion_year: 2021,
     planned_duration_months: 36,
-    actual_duration_months: 34,
-    estimated_cost_crore: 379,
-    actual_cost_crore: 379,
-    status: "completed",
-    company_id: "c1"
-  },
-  {
-    id: "b10",
-    name: "Zuari Bridge (New)",
-    state: "Goa",
-    river: "Zuari",
-    start_year: 2016,
-    completion_year: 2023,
-    planned_duration_months: 48,
-    actual_duration_months: 84,
-    estimated_cost_crore: 1430,
-    actual_cost_crore: 1430,
+    actual_duration_months: 42,
+    estimated_cost_crore: 22494,
+    actual_cost_crore: 22494,
     status: "completed",
     company_id: "c3"
   }
@@ -201,18 +119,16 @@ export const INCIDENTS: Incident[] = [
     source_url: "https://example.com/news/vidyasagar-setu-repair"
   },
   {
-    id: "i2",
-    bridge_id: "b6",
-    type: "closure",
-    date: "2020-05-15",
-    description: "Temporary closure for span replacement works during redevelopment.",
+    id: "i3",
+    bridge_id: "r1",
+    type: "deterioration",
+    date: "2023-08-10",
+    description: "Potholes and surface deterioration reported within first year of operation on Section 1.",
     severity: "medium",
-    source_url: "https://example.com/news/mg-setu-closure"
+    source_url: "https://example.com/news/samruddhi-deterioration"
   }
 ];
 
 export const SOURCES: Source[] = [
-  { id: "s1", bridge_id: "b1", source_url: "https://mmrda.maharashtra.gov.in/mthl", source_type: "government", verified: true },
-  { id: "s2", bridge_id: "b2", source_url: "https://nr.indianrailways.gov.in/", source_type: "government", verified: true },
-  { id: "s3", bridge_id: "b3", source_url: "https://msrdc.in/ProjectDetails.aspx?ID=3", source_type: "government", verified: true }
+  { id: "s1", bridge_id: "b1", source_url: "https://mmrda.maharashtra.gov.in/mthl", source_type: "government", verified: true }
 ];

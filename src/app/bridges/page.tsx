@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -11,7 +10,8 @@ import {
   Waves, 
   Calendar,
   ShieldCheck,
-  AlertCircle
+  AlertCircle,
+  Route
 } from "lucide-react";
 import Link from "next/link";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -29,8 +29,8 @@ export default function BridgesPage() {
     <div className="space-y-8 animate-in fade-in duration-500">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="space-y-1">
-          <h1 className="text-3xl font-bold font-headline text-primary">Bridge Directory</h1>
-          <p className="text-muted-foreground">Browse verified bridge projects across Indian states.</p>
+          <h1 className="text-3xl font-bold font-headline text-primary">Infrastructure Directory</h1>
+          <p className="text-muted-foreground">Verified bridge and road projects across Indian states.</p>
         </div>
         
         <div className="w-full md:w-64">
@@ -64,7 +64,7 @@ export default function BridgesPage() {
                     {hasIncident ? (
                       <Badge variant="destructive" className="bg-destructive/10 text-destructive border-none flex gap-1 items-center">
                         <AlertCircle className="h-3 w-3" />
-                        Incident
+                        Concern
                       </Badge>
                     ) : (
                       <Badge className="bg-[#4CCD38]/10 text-[#4CCD38] border-none flex gap-1 items-center">
@@ -80,8 +80,8 @@ export default function BridgesPage() {
                 <CardContent className="space-y-4">
                   <div className="space-y-2 text-sm">
                     <div className="flex items-center gap-2 text-muted-foreground">
-                      <Waves className="h-4 w-4 shrink-0" />
-                      <span>Over {bridge.river}</span>
+                      {bridge.type === 'bridge' ? <Waves className="h-4 w-4 shrink-0" /> : <Route className="h-4 w-4 shrink-0" />}
+                      <span>{bridge.type === 'bridge' ? `Over ${bridge.river}` : 'Expressway / Highway'}</span>
                     </div>
                     <div className="flex items-center gap-2 text-muted-foreground">
                       <Building2 className="h-4 w-4 shrink-0" />
@@ -99,7 +99,7 @@ export default function BridgesPage() {
                       <div className="text-lg font-bold">₹{bridge.actual_cost_crore} Cr</div>
                     </div>
                     <div className="text-primary font-semibold text-xs flex items-center gap-1 group-hover:underline">
-                      Details
+                      View Audit
                     </div>
                   </div>
                 </CardContent>
@@ -112,7 +112,7 @@ export default function BridgesPage() {
       {filteredBridges.length === 0 && (
         <div className="text-center py-20 bg-muted/20 rounded-xl border-2 border-dashed border-border">
           <MapPin className="h-12 w-12 text-muted-foreground mx-auto mb-4 opacity-20" />
-          <p className="text-xl text-muted-foreground font-medium">No bridges found for this state.</p>
+          <p className="text-xl text-muted-foreground font-medium">No projects found for this state.</p>
         </div>
       )}
     </div>
