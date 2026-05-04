@@ -7,46 +7,47 @@ import {
   CheckCircle2, 
   ArrowUpRight,
   TrendingUp,
-  Clock
+  Clock,
+  Route
 } from "lucide-react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
 export default function Home() {
-  const totalBridges = BRIDGES.length;
-  const bridgesWithIncidents = new Set(INCIDENTS.map(i => i.bridge_id)).size;
-  const safeBridges = totalBridges - bridgesWithIncidents;
+  const totalProjects = BRIDGES.length;
+  const projectsWithIncidents = new Set(INCIDENTS.map(i => i.bridge_id)).size;
+  const safeProjects = totalProjects - projectsWithIncidents;
   const totalCompanies = COMPANIES.length;
 
   const averageCostOverrun = BRIDGES.reduce((acc, b) => {
     const overrun = ((b.actual_cost_crore - b.estimated_cost_crore) / b.estimated_cost_crore) * 100;
     return acc + overrun;
-  }, 0) / totalBridges;
+  }, 0) / totalProjects;
 
   const averageDelayMonths = BRIDGES.reduce((acc, b) => {
     return acc + (b.actual_duration_months - b.planned_duration_months);
-  }, 0) / totalBridges;
+  }, 0) / totalProjects;
 
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
       <header className="space-y-2">
         <h1 className="text-4xl font-bold font-headline text-primary tracking-tight">
-          India's Infrastructure Transparency Portal
+          OpenInfra: Infrastructure Transparency Portal
         </h1>
         <p className="text-xl text-muted-foreground max-w-3xl">
-          Tracking accountability, performance, and safety records of bridge projects across the nation.
+          Tracking accountability, performance, and safety records of bridges and roads across India.
         </p>
       </header>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         <Card className="border-none shadow-sm bg-white">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">Total Bridges</CardTitle>
+            <CardTitle className="text-sm font-medium text-muted-foreground">Projects Tracked</CardTitle>
             <MapPin className="h-4 w-4 text-primary" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{totalBridges}</div>
-            <p className="text-xs text-muted-foreground mt-1">Verified completions</p>
+            <div className="text-2xl font-bold">{totalProjects}</div>
+            <p className="text-xs text-muted-foreground mt-1">Bridges & Roads</p>
           </CardContent>
         </Card>
         
@@ -57,7 +58,7 @@ export default function Home() {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{totalCompanies}</div>
-            <p className="text-xs text-muted-foreground mt-1">Leading construction firms</p>
+            <p className="text-xs text-muted-foreground mt-1">Leading contractors</p>
           </CardContent>
         </Card>
 
@@ -67,8 +68,8 @@ export default function Home() {
             <AlertTriangle className="h-4 w-4 text-destructive" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{((bridgesWithIncidents / totalBridges) * 100).toFixed(1)}%</div>
-            <p className="text-xs text-muted-foreground mt-1">{bridgesWithIncidents} reported incidents</p>
+            <div className="text-2xl font-bold">{((projectsWithIncidents / totalProjects) * 100).toFixed(1)}%</div>
+            <p className="text-xs text-muted-foreground mt-1">{projectsWithIncidents} failures/damages</p>
           </CardContent>
         </Card>
 
@@ -78,8 +79,8 @@ export default function Home() {
             <CheckCircle2 className="h-4 w-4 text-[#4CCD38]" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{((safeBridges / totalBridges) * 100).toFixed(0)}%</div>
-            <p className="text-xs text-muted-foreground mt-1">Incident-free projects</p>
+            <div className="text-2xl font-bold">{((safeProjects / totalProjects) * 100).toFixed(0)}%</div>
+            <p className="text-xs text-muted-foreground mt-1">Pristine project records</p>
           </CardContent>
         </Card>
       </div>
@@ -96,7 +97,7 @@ export default function Home() {
             <div className="flex items-center justify-between p-4 bg-muted/30 rounded-lg">
               <div className="space-y-1">
                 <div className="text-sm font-medium">Average Cost Overrun</div>
-                <div className="text-xs text-muted-foreground">Actual vs Estimated Cost</div>
+                <div className="text-xs text-muted-foreground">Budget vs Final Expenditure</div>
               </div>
               <div className="text-2xl font-bold text-destructive">+{averageCostOverrun.toFixed(1)}%</div>
             </div>
@@ -104,25 +105,25 @@ export default function Home() {
             <div className="flex items-center justify-between p-4 bg-muted/30 rounded-lg">
               <div className="space-y-1">
                 <div className="text-sm font-medium">Average Project Delay</div>
-                <div className="text-xs text-muted-foreground">Additional months beyond schedule</div>
+                <div className="text-xs text-muted-foreground">Months past initial deadline</div>
               </div>
               <div className="text-2xl font-bold text-secondary">{averageDelayMonths.toFixed(0)} Months</div>
             </div>
 
             <div className="pt-4 border-t border-border">
-              <h4 className="text-sm font-semibold mb-4 uppercase tracking-wider text-muted-foreground">Recent Projects</h4>
+              <h4 className="text-sm font-semibold mb-4 uppercase tracking-wider text-muted-foreground">Recent Infrastructure</h4>
               <div className="space-y-3">
-                {BRIDGES.slice(0, 3).map(bridge => (
+                {BRIDGES.slice(0, 3).map(project => (
                   <Link 
-                    key={bridge.id} 
-                    href={`/bridges/${bridge.id}`}
+                    key={project.id} 
+                    href={`/bridges/${project.id}`}
                     className="flex items-center justify-between p-3 hover:bg-muted/50 rounded-lg transition-colors group"
                   >
                     <div className="flex items-center gap-3">
-                      <div className="w-2 h-2 rounded-full bg-secondary" />
+                      {project.type === 'bridge' ? <Clock className="h-4 w-4 text-secondary" /> : <Route className="h-4 w-4 text-secondary" />}
                       <div>
-                        <div className="text-sm font-medium group-hover:text-primary transition-colors">{bridge.name}</div>
-                        <div className="text-xs text-muted-foreground">{bridge.state} | {bridge.river}</div>
+                        <div className="text-sm font-medium group-hover:text-primary transition-colors">{project.name}</div>
+                        <div className="text-xs text-muted-foreground">{project.state} | {project.type}</div>
                       </div>
                     </div>
                     <ArrowUpRight className="h-4 w-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all" />
@@ -137,7 +138,7 @@ export default function Home() {
           <CardHeader>
             <CardTitle className="text-lg font-semibold flex items-center gap-2">
               <Building2 className="h-5 w-5 text-primary" />
-              Top Performers
+              Contractor Rankings
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -166,7 +167,7 @@ export default function Home() {
               href="/companies" 
               className="block w-full text-center py-2 mt-4 text-sm text-primary font-semibold hover:underline"
             >
-              View Full Rankings
+              Full Accountability Table
             </Link>
           </CardContent>
         </Card>

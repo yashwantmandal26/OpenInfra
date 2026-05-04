@@ -1,11 +1,10 @@
-
 import type { Metadata } from 'next';
 import './globals.css';
 import { Navigation } from '@/components/Navigation';
 
 export const metadata: Metadata = {
-  title: 'BridgeLens India - Accountability in Infrastructure',
-  description: 'Verified information about bridge construction, timelines, costs, and incident reports across India.',
+  title: 'OpenInfra - India Infrastructure Accountability',
+  description: 'Verified information about bridge and road construction, timelines, costs, and incident reports across India.',
 };
 
 export default function RootLayout({
