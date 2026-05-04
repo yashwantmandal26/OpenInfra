@@ -1,4 +1,3 @@
-
 {
   "placeholderImages": [
     {
@@ -18,6 +17,18 @@
       "description": "Bandra Worli Sea Link",
       "imageUrl": "https://picsum.photos/seed/bandra/800/400",
       "imageHint": "sea link bridge"
+    },
+    {
+      "id": "road-1",
+      "description": "Modern Expressway",
+      "imageUrl": "https://picsum.photos/seed/expressway/800/400",
+      "imageHint": "highway road"
+    },
+    {
+      "id": "road-2",
+      "description": "Hill Highway",
+      "imageUrl": "https://picsum.photos/seed/mountain-road/800/400",
+      "imageHint": "mountain highway"
     },
     {
       "id": "company-logo-1",
