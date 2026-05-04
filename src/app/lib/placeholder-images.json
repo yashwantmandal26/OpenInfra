@@ -3,44 +3,50 @@
     {
       "id": "bridge-field-1",
       "description": "Mahatma Gandhi Setu",
-      "imageUrl": "https://picsum.photos/seed/mg-setu-1/600/400",
+      "imageUrl": "https://picsum.photos/seed/mg-setu-1/800/600",
       "imageHint": "bridge construction"
     },
     {
-      "id": "bridge-field-2",
-      "description": "Atal Setu (MTHL)",
-      "imageUrl": "https://picsum.photos/seed/atal-setu-field/600/400",
+      "id": "b1-real",
+      "description": "Atal Setu MTHL",
+      "imageUrl": "https://picsum.photos/seed/atal-setu/800/600",
       "imageHint": "atal setu bridge"
     },
     {
-      "id": "bridge-field-3",
-      "description": "Chenab Rail Bridge",
-      "imageUrl": "https://picsum.photos/seed/chenab-arch/600/400",
-      "imageHint": "chenab railway bridge"
-    },
-    {
-      "id": "road-field-1",
-      "description": "Expressway",
-      "imageUrl": "https://picsum.photos/seed/expressway-view/600/400",
-      "imageHint": "expressway"
-    },
-    {
-      "id": "broken-bridge-1",
-      "description": "Structural Failure Evidence",
-      "imageUrl": "https://picsum.photos/seed/broken-bridge/600/400",
-      "imageHint": "bridge collapse"
-    },
-    {
-      "id": "bandra-worli",
-      "description": "Bandra-Worli Sea Link",
-      "imageUrl": "https://picsum.photos/seed/sea-link/600/400",
+      "id": "b2-real",
+      "description": "Bandra Worli Sea Link",
+      "imageUrl": "https://picsum.photos/seed/sea-link/800/600",
       "imageHint": "bandra worli sea link"
     },
     {
-      "id": "signature-delhi",
+      "id": "b6-real",
+      "description": "Chenab Rail Bridge",
+      "imageUrl": "https://picsum.photos/seed/chenab/800/600",
+      "imageHint": "chenab railway bridge"
+    },
+    {
+      "id": "r1-real",
+      "description": "Samruddhi Mahamarg",
+      "imageUrl": "https://picsum.photos/seed/expressway/800/600",
+      "imageHint": "highway expressway"
+    },
+    {
+      "id": "collapse-generic",
+      "description": "Structural Failure Evidence",
+      "imageUrl": "https://picsum.photos/seed/collapse/800/600",
+      "imageHint": "bridge collapse"
+    },
+    {
+      "id": "b26-real",
       "description": "Signature Bridge Delhi",
-      "imageUrl": "https://picsum.photos/seed/signature/600/400",
+      "imageUrl": "https://picsum.photos/seed/signature/800/600",
       "imageHint": "signature bridge delhi"
+    },
+    {
+      "id": "b48-real",
+      "description": "Morbi Bridge",
+      "imageUrl": "https://picsum.photos/seed/morbi/800/600",
+      "imageHint": "bridge river"
     }
   ]
 }

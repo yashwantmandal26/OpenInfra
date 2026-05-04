@@ -7,28 +7,16 @@ import {
   ChevronLeft, 
   Waves, 
   Clock, 
-  IndianRupee, 
-  AlertTriangle, 
-  CheckCircle2,
-  AlertCircle,
   Map as MapIcon,
   MapPin,
-  TrendingUp,
-  History,
-  ExternalLink
+  AlertCircle,
+  ExternalLink,
+  CheckCircle2
 } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cn } from "@/lib/utils";
-
-// Separate date formatter to avoid hydration mismatches
-function formatDate(dateString: string) {
-  return new Date(dateString).toLocaleDateString('en-IN', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric'
-  });
-}
+import { IncidentDate } from "./incident-date";
 
 export default async function BridgeDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -208,7 +196,7 @@ export default async function BridgeDetailPage({ params }: { params: Promise<{ i
                     <div key={incident.id} className="p-5 bg-destructive/5 border border-destructive/10 rounded-3xl space-y-4">
                       <div className="flex justify-between items-start">
                         <Badge variant="destructive" className="font-black text-[10px] px-2 py-0.5">{incident.type}</Badge>
-                        <div className="text-[11px] text-muted-foreground font-black">{formatDate(incident.date)}</div>
+                        <IncidentDate date={incident.date} />
                       </div>
                       <p className="text-[13px] font-bold leading-relaxed">{incident.description}</p>
                       <div className="pt-3 border-t border-destructive/10">
