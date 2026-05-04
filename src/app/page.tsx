@@ -8,7 +8,10 @@ import {
   ArrowUpRight,
   TrendingUp,
   Clock,
-  Route
+  Route,
+  Activity,
+  ShieldCheck,
+  Zap
 } from "lucide-react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
@@ -29,104 +32,111 @@ export default function Home() {
   }, 0) / totalProjects;
 
   return (
-    <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
-      <header className="space-y-2">
-        <h1 className="text-4xl font-bold font-headline text-primary tracking-tight">
-          OpenInfra: Infrastructure Transparency Portal
+    <div className="space-y-12 animate-in fade-in slide-in-from-bottom-4 duration-700">
+      <header className="space-y-4 text-center md:text-left">
+        <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/5 rounded-full border border-primary/10 text-primary text-sm font-bold">
+          <Zap className="h-4 w-4" /> 
+          Verified Infrastructure Accountability
+        </div>
+        <h1 className="text-5xl md:text-6xl font-black font-headline text-primary tracking-tight leading-[1.1]">
+          OpenInfra: Public Infrastructure Watch
         </h1>
-        <p className="text-xl text-muted-foreground max-w-3xl">
-          Tracking accountability, performance, and safety records of bridges and roads across India.
+        <p className="text-xl text-muted-foreground max-w-3xl leading-relaxed">
+          Tracking the accountability, financial efficiency, and safety records of 30+ major bridges and highways across the Indian subcontinent.
         </p>
       </header>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <Card className="border-none shadow-sm bg-white">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <Card className="border-none shadow-sm bg-white hover:shadow-md transition-all">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">Projects Tracked</CardTitle>
-            <MapPin className="h-4 w-4 text-primary" />
+            <CardTitle className="text-sm font-bold text-muted-foreground uppercase tracking-wider">Total Assets</CardTitle>
+            <MapPin className="h-5 w-5 text-primary" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{totalProjects}</div>
-            <p className="text-xs text-muted-foreground mt-1">Bridges & Roads</p>
+            <div className="text-4xl font-black text-primary">{totalProjects}</div>
+            <p className="text-xs font-medium text-muted-foreground mt-1">Bridges & Road Networks</p>
           </CardContent>
         </Card>
         
-        <Card className="border-none shadow-sm bg-white">
+        <Card className="border-none shadow-sm bg-white hover:shadow-md transition-all">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">Companies</CardTitle>
-            <Building2 className="h-4 w-4 text-primary" />
+            <CardTitle className="text-sm font-bold text-muted-foreground uppercase tracking-wider">Contractors</CardTitle>
+            <Building2 className="h-5 w-5 text-primary" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{totalCompanies}</div>
-            <p className="text-xs text-muted-foreground mt-1">Leading contractors</p>
+            <div className="text-4xl font-black text-primary">{totalCompanies}</div>
+            <p className="text-xs font-medium text-muted-foreground mt-1">Active Firms Monitored</p>
           </CardContent>
         </Card>
 
-        <Card className="border-none shadow-sm bg-white">
+        <Card className="border-none shadow-sm bg-white hover:shadow-md transition-all">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">Incident Rate</CardTitle>
-            <AlertTriangle className="h-4 w-4 text-destructive" />
+            <CardTitle className="text-sm font-bold text-muted-foreground uppercase tracking-wider">Incident Rate</CardTitle>
+            <AlertTriangle className="h-5 w-5 text-destructive" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{((projectsWithIncidents / totalProjects) * 100).toFixed(1)}%</div>
-            <p className="text-xs text-muted-foreground mt-1">{projectsWithIncidents} failures/damages</p>
+            <div className="text-4xl font-black text-destructive">{((projectsWithIncidents / totalProjects) * 100).toFixed(1)}%</div>
+            <p className="text-xs font-medium text-muted-foreground mt-1">{projectsWithIncidents} Critical Failures</p>
           </CardContent>
         </Card>
 
-        <Card className="border-none shadow-sm bg-white">
+        <Card className="border-none shadow-sm bg-white hover:shadow-md transition-all">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">Safety Index</CardTitle>
-            <CheckCircle2 className="h-4 w-4 text-[#4CCD38]" />
+            <CardTitle className="text-sm font-bold text-muted-foreground uppercase tracking-wider">Integrity Score</CardTitle>
+            <ShieldCheck className="h-5 w-5 text-[#4CCD38]" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{((safeProjects / totalProjects) * 100).toFixed(0)}%</div>
-            <p className="text-xs text-muted-foreground mt-1">Pristine project records</p>
+            <div className="text-4xl font-black text-[#4CCD38]">{((safeProjects / totalProjects) * 100).toFixed(0)}%</div>
+            <p className="text-xs font-medium text-muted-foreground mt-1">Fault-free Operation</p>
           </CardContent>
         </Card>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <Card className="lg:col-span-2 border-none shadow-sm">
-          <CardHeader>
-            <CardTitle className="text-lg font-semibold flex items-center gap-2">
-              <TrendingUp className="h-5 w-5 text-secondary" />
-              Efficiency Overview
+        <Card className="lg:col-span-2 border-none shadow-sm bg-white overflow-hidden">
+          <CardHeader className="bg-muted/30 border-b border-border">
+            <CardTitle className="text-xl font-black flex items-center gap-2">
+              <Activity className="h-6 w-6 text-primary" />
+              Efficiency Index
             </CardTitle>
           </CardHeader>
-          <CardContent className="space-y-6">
-            <div className="flex items-center justify-between p-4 bg-muted/30 rounded-lg">
-              <div className="space-y-1">
-                <div className="text-sm font-medium">Average Cost Overrun</div>
-                <div className="text-xs text-muted-foreground">Budget vs Final Expenditure</div>
+          <CardContent className="space-y-6 pt-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="flex flex-col p-6 bg-destructive/5 rounded-2xl border border-destructive/10">
+                <div className="text-sm font-bold text-destructive uppercase tracking-widest mb-1">Cost Overrun</div>
+                <div className="text-4xl font-black text-destructive">+{averageCostOverrun.toFixed(1)}%</div>
+                <div className="text-xs text-muted-foreground mt-2">Budget Discrepancy (Avg)</div>
               </div>
-              <div className="text-2xl font-bold text-destructive">+{averageCostOverrun.toFixed(1)}%</div>
-            </div>
-            
-            <div className="flex items-center justify-between p-4 bg-muted/30 rounded-lg">
-              <div className="space-y-1">
-                <div className="text-sm font-medium">Average Project Delay</div>
-                <div className="text-xs text-muted-foreground">Months past initial deadline</div>
+              
+              <div className="flex flex-col p-6 bg-primary/5 rounded-2xl border border-primary/10">
+                <div className="text-sm font-bold text-primary uppercase tracking-widest mb-1">Time Delay</div>
+                <div className="text-4xl font-black text-primary">+{averageDelayMonths.toFixed(0)}mo</div>
+                <div className="text-xs text-muted-foreground mt-2">Months Past Deadline (Avg)</div>
               </div>
-              <div className="text-2xl font-bold text-secondary">{averageDelayMonths.toFixed(0)} Months</div>
             </div>
 
-            <div className="pt-4 border-t border-border">
-              <h4 className="text-sm font-semibold mb-4 uppercase tracking-wider text-muted-foreground">Recent Infrastructure</h4>
-              <div className="space-y-3">
-                {BRIDGES.slice(0, 3).map(project => (
+            <div className="pt-6 border-t border-border">
+              <div className="flex items-center justify-between mb-4 px-2">
+                <h4 className="text-xs font-black uppercase tracking-[0.2em] text-muted-foreground">Recent Audit Highlights</h4>
+                <Link href="/bridges" className="text-xs font-bold text-primary hover:underline">View All</Link>
+              </div>
+              <div className="grid grid-cols-1 gap-2">
+                {BRIDGES.slice(0, 4).map(project => (
                   <Link 
                     key={project.id} 
                     href={`/bridges/${project.id}`}
-                    className="flex items-center justify-between p-3 hover:bg-muted/50 rounded-lg transition-colors group"
+                    className="flex items-center justify-between p-4 hover:bg-muted/50 rounded-2xl transition-all group"
                   >
-                    <div className="flex items-center gap-3">
-                      {project.type === 'bridge' ? <Clock className="h-4 w-4 text-secondary" /> : <Route className="h-4 w-4 text-secondary" />}
+                    <div className="flex items-center gap-4">
+                      <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all">
+                        {project.type === 'bridge' ? <Clock className="h-5 w-5" /> : <Route className="h-5 w-5" />}
+                      </div>
                       <div>
-                        <div className="text-sm font-medium group-hover:text-primary transition-colors">{project.name}</div>
-                        <div className="text-xs text-muted-foreground">{project.state} | {project.type}</div>
+                        <div className="text-sm font-black text-primary group-hover:underline">{project.name}</div>
+                        <div className="text-xs text-muted-foreground font-medium">{project.state} • {project.type}</div>
                       </div>
                     </div>
-                    <ArrowUpRight className="h-4 w-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all" />
+                    <ArrowUpRight className="h-5 w-5 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all" />
                   </Link>
                 ))}
               </div>
@@ -134,40 +144,40 @@ export default function Home() {
           </CardContent>
         </Card>
 
-        <Card className="border-none shadow-sm">
-          <CardHeader>
-            <CardTitle className="text-lg font-semibold flex items-center gap-2">
-              <Building2 className="h-5 w-5 text-primary" />
+        <Card className="border-none shadow-sm bg-white overflow-hidden">
+          <CardHeader className="bg-primary border-b border-primary-foreground/10">
+            <CardTitle className="text-xl font-black text-white flex items-center gap-2">
+              <TrendingUp className="h-6 w-6" />
               Contractor Rankings
             </CardTitle>
           </CardHeader>
-          <CardContent className="space-y-4">
-            {COMPANIES.sort((a, b) => b.total_projects - a.total_projects).slice(0, 5).map((company, index) => (
+          <CardContent className="space-y-5 pt-6">
+            {COMPANIES.sort((a, b) => b.total_projects - a.total_projects).slice(0, 6).map((company, index) => (
               <Link 
                 key={company.id} 
                 href={`/companies/${company.id}`}
                 className="flex items-center gap-4 group"
               >
-                <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-xs">
+                <div className="w-10 h-10 rounded-2xl bg-muted flex items-center justify-center text-primary font-black text-sm group-hover:bg-primary/10 transition-colors">
                   {index + 1}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <div className="text-sm font-medium truncate group-hover:text-primary transition-colors">{company.name}</div>
-                  <div className="text-xs text-muted-foreground">{company.total_projects} Projects</div>
+                  <div className="text-sm font-black truncate group-hover:text-primary transition-colors">{company.name}</div>
+                  <div className="text-xs font-bold text-muted-foreground">{company.total_projects} Active Audits</div>
                 </div>
                 <div className={cn(
-                  "px-2 py-0.5 rounded-full text-[10px] font-bold uppercase",
+                  "px-3 py-1 rounded-full text-[10px] font-black uppercase",
                   company.incident_count === 0 ? "bg-[#4CCD38]/10 text-[#4CCD38]" : "bg-destructive/10 text-destructive"
                 )}>
-                  {company.incident_count === 0 ? "Clean" : `${company.incident_count} Incidents`}
+                  {company.incident_count === 0 ? "Clean" : `${company.incident_count} Hits`}
                 </div>
               </Link>
             ))}
             <Link 
               href="/companies" 
-              className="block w-full text-center py-2 mt-4 text-sm text-primary font-semibold hover:underline"
+              className="flex items-center justify-center gap-2 w-full py-4 mt-2 bg-primary/5 rounded-2xl text-sm text-primary font-black hover:bg-primary/10 transition-all"
             >
-              Full Accountability Table
+              Full Accountability Table <ArrowUpRight className="h-4 w-4" />
             </Link>
           </CardContent>
         </Card>
