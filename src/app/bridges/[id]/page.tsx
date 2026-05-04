@@ -1,3 +1,4 @@
+
 import { BRIDGES, COMPANIES, INCIDENTS } from "@/app/data/mock-data";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -36,22 +37,22 @@ export default async function BridgeDetailPage({ params }: { params: Promise<{ i
 
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-right-4 duration-500 max-w-7xl mx-auto pb-12">
-      <Link href="/bridges" className="flex items-center gap-2 text-primary hover:underline text-xs font-black uppercase tracking-widest">
+      <Link href="/bridges" className="flex items-center gap-2 text-primary dark:text-foreground hover:underline text-xs font-black uppercase tracking-widest">
         <ChevronLeft className="h-4 w-4" />
         Back to Directory
       </Link>
 
-      <div className="flex flex-col lg:flex-row justify-between items-start gap-6 bg-white p-6 md:p-8 rounded-[2.5rem] shadow-sm border border-border">
+      <div className="flex flex-col lg:flex-row justify-between items-start gap-6 bg-card p-6 md:p-8 rounded-[2.5rem] shadow-sm border border-border">
         <div className="space-y-4 flex-1">
           <div className="flex flex-wrap gap-2">
-            <Badge variant="outline" className="bg-primary/5 text-primary border-primary/20 font-black uppercase text-[11px] tracking-widest px-3">
+            <Badge variant="outline" className="bg-primary/5 text-primary dark:text-foreground border-primary/20 font-black uppercase text-[11px] tracking-widest px-3">
               {bridge.state}
             </Badge>
             <Badge variant={bridge.status === 'compromised' ? 'destructive' : 'secondary'} className="font-black uppercase text-[11px] tracking-widest px-3">
               {bridge.status === 'compromised' ? 'Structural Alert' : `Completed ${bridge.completion_year}`}
             </Badge>
           </div>
-          <h1 className="text-3xl md:text-5xl font-black font-headline text-primary tracking-tighter leading-tight">{bridge.name}</h1>
+          <h1 className="text-3xl md:text-5xl font-black font-headline text-primary dark:text-foreground tracking-tighter leading-tight">{bridge.name}</h1>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-muted-foreground font-bold text-sm">
             <div className="flex items-center gap-1.5">
               {bridge.type === 'bridge' ? <Waves className="h-4 w-4" /> : <MapIcon className="h-4 w-4" />}
@@ -65,12 +66,12 @@ export default async function BridgeDetailPage({ params }: { params: Promise<{ i
         </div>
 
         <div className="flex items-center gap-4 p-5 bg-muted/30 rounded-3xl min-w-full lg:min-w-[320px]">
-          <div className="h-14 w-14 rounded-2xl bg-white flex items-center justify-center shadow-md">
-            <Building2 className="h-7 w-7 text-primary" />
+          <div className="h-14 w-14 rounded-2xl bg-card flex items-center justify-center shadow-md">
+            <Building2 className="h-7 w-7 text-primary dark:text-foreground" />
           </div>
           <div>
             <div className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Builder</div>
-            <Link href={`/companies/${company?.id}`} className="text-lg font-black text-primary hover:underline block">
+            <Link href={`/companies/${company?.id}`} className="text-lg font-black text-primary dark:text-foreground hover:underline block">
               {company?.name}
             </Link>
           </div>
@@ -78,28 +79,28 @@ export default async function BridgeDetailPage({ params }: { params: Promise<{ i
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <Card className="border-none shadow-xl bg-white p-6 rounded-[2rem] space-y-3">
+        <Card className="border-none shadow-xl bg-card p-6 rounded-[2rem] space-y-3">
           <div className="text-[11px] font-black text-muted-foreground uppercase tracking-widest">Total Investment</div>
-          <div className="text-2xl font-black text-primary">₹{bridge.actual_cost_crore} Cr</div>
+          <div className="text-2xl font-black text-primary dark:text-foreground">₹{bridge.actual_cost_crore} Cr</div>
           <div className="text-[11px] font-bold text-muted-foreground bg-muted/50 px-2.5 py-1 rounded-md inline-block">
             Estimated: ₹{bridge.estimated_cost_crore} Cr
           </div>
         </Card>
 
-        <Card className="border-none shadow-xl bg-white p-6 rounded-[2rem] space-y-3">
+        <Card className="border-none shadow-xl bg-card p-6 rounded-[2rem] space-y-3">
           <div className="text-[11px] font-black text-muted-foreground uppercase tracking-widest">Cost Variance</div>
           <div className={cn(
             "text-2xl font-black",
-            costOverrunPercent > 0 ? "text-destructive" : "text-[#4CCD38]"
+            costOverrunPercent > 0 ? "text-destructive" : "text-status-success"
           )}>
             {costOverrunPercent > 0 ? `+${costOverrunPercent.toFixed(1)}%` : "On Budget"}
           </div>
           <div className="text-[11px] font-bold text-muted-foreground">Audit Verdict: {costOverrunPercent > 10 ? 'High Overrun' : 'Acceptable'}</div>
         </Card>
 
-        <Card className="border-none shadow-xl bg-white p-6 rounded-[2rem] space-y-3">
+        <Card className="border-none shadow-xl bg-card p-6 rounded-[2rem] space-y-3">
           <div className="text-[11px] font-black text-muted-foreground uppercase tracking-widest">Project Timeline</div>
-          <div className="text-2xl font-black text-primary tracking-tighter">
+          <div className="text-2xl font-black text-primary dark:text-foreground tracking-tighter">
             {bridge.start_year} — {bridge.completion_year}
           </div>
           <div className="text-[11px] font-bold text-muted-foreground bg-muted/50 px-2.5 py-1 rounded-md inline-block">
@@ -107,11 +108,11 @@ export default async function BridgeDetailPage({ params }: { params: Promise<{ i
           </div>
         </Card>
 
-        <Card className="border-none shadow-xl bg-white p-6 rounded-[2rem] space-y-3">
+        <Card className="border-none shadow-xl bg-card p-6 rounded-[2rem] space-y-3">
           <div className="text-[11px] font-black text-muted-foreground uppercase tracking-widest">Efficiency Delay</div>
           <div className={cn(
             "text-2xl font-black",
-            delayMonths > 0 ? "text-primary" : "text-[#4CCD38]"
+            delayMonths > 0 ? "text-primary dark:text-foreground" : "text-status-success"
           )}>
             {delayMonths > 0 ? `+${delayMonths} Mo` : "No Delay"}
           </div>
@@ -120,10 +121,10 @@ export default async function BridgeDetailPage({ params }: { params: Promise<{ i
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <Card className="lg:col-span-2 border-none shadow-xl rounded-[2.5rem] overflow-hidden bg-white">
+        <Card className="lg:col-span-2 border-none shadow-xl rounded-[2.5rem] overflow-hidden bg-card">
           <CardHeader className="p-6 md:p-8 pb-4">
             <CardTitle className="text-xl font-black flex items-center gap-3">
-              <MapIcon className="h-6 w-6 text-primary" />
+              <MapIcon className="h-6 w-6 text-primary dark:text-foreground" />
               {bridge.type === 'road' ? 'Traffic Flow & Network' : 'Geological Terrain Audit'}
             </CardTitle>
           </CardHeader>
@@ -135,7 +136,7 @@ export default async function BridgeDetailPage({ params }: { params: Promise<{ i
                 height="100%"
                 style={{ border: 0 }}
                 loading="lazy"
-                className="brightness-95 contrast-105"
+                className="brightness-95 contrast-105 dark:invert dark:hue-rotate-180 dark:brightness-75"
               />
             </div>
             
@@ -150,7 +151,7 @@ export default async function BridgeDetailPage({ params }: { params: Promise<{ i
               </div>
               <div className="p-4 bg-muted/30 rounded-2xl space-y-1">
                 <div className="text-[11px] text-muted-foreground font-black uppercase tracking-widest">Visual Health</div>
-                <div className={cn("text-xs font-bold", bridge.status === 'compromised' ? "text-destructive" : "text-[#4CCD38]")}>
+                <div className={cn("text-xs font-bold", bridge.status === 'compromised' ? "text-destructive" : "text-status-success")}>
                   {bridge.status === 'compromised' ? "Compromised" : "Operational"}
                 </div>
               </div>
@@ -165,8 +166,8 @@ export default async function BridgeDetailPage({ params }: { params: Promise<{ i
         <div className="space-y-6">
           <Card className="border-none shadow-xl rounded-[2.5rem] overflow-hidden bg-primary text-primary-foreground">
             <CardContent className="p-8 space-y-6">
-              <div className="h-16 w-16 rounded-2xl bg-white/10 flex items-center justify-center">
-                <MapPin className="h-8 w-8 text-white" />
+              <div className="h-16 w-16 rounded-2xl bg-card/10 flex items-center justify-center">
+                <MapPin className="h-8 w-8 text-primary-foreground" />
               </div>
               <div className="space-y-2">
                 <h3 className="text-2xl font-black leading-tight">Inspect Ground Reality</h3>
@@ -174,7 +175,7 @@ export default async function BridgeDetailPage({ params }: { params: Promise<{ i
                   Verify current traffic, latest user photos, and community reviews for {bridge.name} directly on Google Maps.
                 </p>
               </div>
-              <Button asChild className="w-full h-14 bg-white text-primary hover:bg-white/90 rounded-2xl font-black uppercase tracking-widest text-xs">
+              <Button asChild className="w-full h-14 bg-card text-primary dark:text-foreground hover:bg-card/90 rounded-2xl font-black uppercase tracking-widest text-xs">
                 <a href={googleMapsSearchUrl} target="_blank" rel="noopener noreferrer">
                   Launch Google Maps <ExternalLink className="ml-2 h-4 w-4" />
                 </a>
@@ -182,7 +183,7 @@ export default async function BridgeDetailPage({ params }: { params: Promise<{ i
             </CardContent>
           </Card>
 
-          <Card className="border-none shadow-xl rounded-[2.5rem] bg-white">
+          <Card className="border-none shadow-xl rounded-[2.5rem] bg-card">
             <CardHeader className="p-8 pb-4">
               <CardTitle className="text-xl font-black flex items-center gap-3">
                 <AlertCircle className="h-6 w-6 text-destructive" />
@@ -204,7 +205,7 @@ export default async function BridgeDetailPage({ params }: { params: Promise<{ i
                           href={incident.source_url} 
                           target="_blank" 
                           rel="noopener noreferrer"
-                          className="text-[12px] font-black text-primary hover:underline underline-offset-4 decoration-2 flex items-center gap-1.5 uppercase tracking-widest"
+                          className="text-[12px] font-black text-primary dark:text-foreground hover:underline underline-offset-4 decoration-2 flex items-center gap-1.5 uppercase tracking-widest"
                         >
                           View Official Report <ExternalLink className="h-3.5 w-3.5" />
                         </a>
@@ -213,8 +214,8 @@ export default async function BridgeDetailPage({ params }: { params: Promise<{ i
                   ))}
                 </div>
               ) : (
-                <div className="text-center py-12 bg-[#4CCD38]/5 rounded-3xl border border-[#4CCD38]/10">
-                  <CheckCircle2 className="h-12 w-12 text-[#4CCD38] mx-auto mb-4 opacity-40" />
+                <div className="text-center py-12 bg-status-success/5 rounded-3xl border border-status-success/10">
+                  <CheckCircle2 className="h-12 w-12 text-status-success mx-auto mb-4 opacity-40" />
                   <p className="text-[11px] font-black text-muted-foreground uppercase tracking-widest">Structural Audit Passed</p>
                 </div>
               )}

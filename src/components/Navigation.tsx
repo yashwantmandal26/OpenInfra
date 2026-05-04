@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -12,6 +13,7 @@ import {
   ShieldCheck
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { ThemeToggle } from "./ThemeToggle";
 
 export const navItems = [
   { href: "/", label: "Dashboard", icon: Home },
@@ -25,14 +27,14 @@ export function Navigation() {
   const pathname = usePathname();
 
   return (
-    <aside className="hidden lg:flex flex-col h-full bg-white border-r border-border w-64 fixed left-0 top-0 z-50">
+    <aside className="hidden lg:flex flex-col h-full bg-card border-r border-border w-64 fixed left-0 top-0 z-50">
       <div className="p-8">
         <Link href="/" className="flex flex-col gap-1 group">
           <div className="flex items-center gap-2">
             <div className="bg-primary p-1.5 rounded-lg shadow-lg shadow-primary/20">
               <ShieldCheck className="text-primary-foreground h-6 w-6" />
             </div>
-            <span className="text-2xl font-black font-headline tracking-tighter text-primary">
+            <span className="text-2xl font-black font-headline tracking-tighter text-primary dark:text-foreground">
               OpenInfra
             </span>
           </div>
@@ -68,14 +70,15 @@ export function Navigation() {
         })}
       </nav>
 
-      <div className="p-6">
+      <div className="p-6 space-y-4">
+        <ThemeToggle />
         <div className="p-5 bg-muted/40 rounded-[2rem] space-y-4 border border-border/50 shadow-inner">
           <div className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] px-1">
             Quick Audit
           </div>
           <Link 
             href="/search"
-            className="flex items-center gap-3 w-full px-4 py-3 bg-white border border-border rounded-xl text-xs font-bold text-muted-foreground hover:border-primary hover:shadow-lg transition-all"
+            className="flex items-center gap-3 w-full px-4 py-3 bg-card border border-border rounded-xl text-xs font-bold text-muted-foreground hover:border-primary hover:shadow-lg transition-all"
           >
             <Search className="h-4 w-4 text-primary" />
             Search Database
