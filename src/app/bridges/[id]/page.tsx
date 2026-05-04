@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/button";
 import { 
   Building2, 
   ChevronLeft, 
-  ExternalLink, 
   Waves, 
   Clock, 
   IndianRupee, 
@@ -18,7 +17,9 @@ import {
   Maximize2,
   MoveHorizontal,
   Camera,
-  MapPin
+  MapPin,
+  TrendingUp,
+  History
 } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -31,7 +32,6 @@ export default function BridgeDetailPage({ params }: { params: { id: string } })
 
   const company = COMPANIES.find(c => c.id === bridge.company_id);
   const bridgeIncidents = INCIDENTS.filter(i => i.bridge_id === bridge.id);
-  const bridgeSources = SOURCES.filter(s => s.bridge_id === bridge.id);
 
   const delayMonths = bridge.actual_duration_months - bridge.planned_duration_months;
   const costOverrunPercent = ((bridge.actual_cost_crore - bridge.estimated_cost_crore) / bridge.estimated_cost_crore) * 100;
@@ -61,6 +61,10 @@ export default function BridgeDetailPage({ params }: { params: { id: string } })
               {bridge.type === 'bridge' ? <Waves className="h-4 w-4" /> : <MapIcon className="h-4 w-4" />}
               <span>{bridge.river ? `River: ${bridge.river}` : 'Strategic Infrastructure'}</span>
             </div>
+            <div className="flex items-center gap-1.5">
+              <Clock className="h-4 w-4" />
+              <span>{bridge.start_year} — {bridge.completion_year}</span>
+            </div>
           </div>
         </div>
 
@@ -75,6 +79,59 @@ export default function BridgeDetailPage({ params }: { params: { id: string } })
             </Link>
           </div>
         </div>
+      </div>
+
+      {/* Project Efficiency & Financials */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <Card className="border-none shadow-xl bg-white p-6 rounded-[2rem] space-y-3">
+          <div className="flex items-center justify-between">
+            <div className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">Total Investment</div>
+            <IndianRupee className="h-4 w-4 text-primary opacity-30" />
+          </div>
+          <div className="text-3xl font-black text-primary">₹{bridge.actual_cost_crore} Cr</div>
+          <div className="text-[10px] font-bold text-muted-foreground bg-muted/50 px-2 py-1 rounded-md inline-block">
+            Estimated: ₹{bridge.estimated_cost_crore} Cr
+          </div>
+        </Card>
+
+        <Card className="border-none shadow-xl bg-white p-6 rounded-[2rem] space-y-3">
+          <div className="flex items-center justify-between">
+            <div className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">Cost Variance</div>
+            <TrendingUp className={cn("h-4 w-4 opacity-30", costOverrunPercent > 0 ? "text-destructive" : "text-[#4CCD38]")} />
+          </div>
+          <div className={cn(
+            "text-3xl font-black",
+            costOverrunPercent > 0 ? "text-destructive" : "text-[#4CCD38]"
+          )}>
+            {costOverrunPercent > 0 ? `+${costOverrunPercent.toFixed(1)}%` : "On Budget"}
+          </div>
+          <div className="text-[10px] font-bold text-muted-foreground">Budget Audit Verdict</div>
+        </Card>
+
+        <Card className="border-none shadow-xl bg-white p-6 rounded-[2rem] space-y-3">
+          <div className="flex items-center justify-between">
+            <div className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">Project Timeline</div>
+            <History className="h-4 w-4 text-primary opacity-30" />
+          </div>
+          <div className="text-3xl font-black text-primary">{bridge.actual_duration_months} Months</div>
+          <div className="text-[10px] font-bold text-muted-foreground bg-muted/50 px-2 py-1 rounded-md inline-block">
+            Planned: {bridge.planned_duration_months} Months
+          </div>
+        </Card>
+
+        <Card className="border-none shadow-xl bg-white p-6 rounded-[2rem] space-y-3">
+          <div className="flex items-center justify-between">
+            <div className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">Efficiency Delay</div>
+            <AlertCircle className={cn("h-4 w-4 opacity-30", delayMonths > 0 ? "text-primary" : "text-[#4CCD38]")} />
+          </div>
+          <div className={cn(
+            "text-3xl font-black",
+            delayMonths > 0 ? "text-primary" : "text-[#4CCD38]"
+          )}>
+            {delayMonths > 0 ? `+${delayMonths} Mo` : "No Delay"}
+          </div>
+          <div className="text-[10px] font-bold text-muted-foreground">Construction Cadence</div>
+        </Card>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
