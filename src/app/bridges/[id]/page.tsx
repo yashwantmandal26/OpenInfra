@@ -33,6 +33,12 @@ export default function BridgeDetailPage({ params }: { params: { id: string } })
 
   const googleMapsSearchUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(bridge.name + ' ' + bridge.state + ' India')}`;
 
+  // Determine map mode: 'm' for roadmap (with traffic if possible), 'p' for terrain
+  const mapMode = bridge.type === 'road' ? 'm' : 'p';
+  // Attempt to add traffic layer for roads
+  const trafficParam = bridge.type === 'road' ? '&layer=t' : '';
+  const zoomLevel = bridge.type === 'road' ? 12 : 14;
+
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-right-4 duration-500 max-w-7xl mx-auto">
       <Link href="/bridges" className="flex items-center gap-2 text-primary hover:underline text-xs font-black uppercase tracking-widest">
@@ -136,20 +142,20 @@ export default function BridgeDetailPage({ params }: { params: { id: string } })
           <CardHeader className="flex flex-row items-center justify-between p-8 pb-4">
             <CardTitle className="text-xl font-black flex items-center gap-3">
               <MapIcon className="h-6 w-6 text-primary" />
-              Satellite Visual Verification
+              {bridge.type === 'road' ? 'Traffic Flow & Network' : 'Geological Terrain Audit'}
             </CardTitle>
           </CardHeader>
           <CardContent className="p-8 pt-4 space-y-6">
             <div className="aspect-video relative rounded-[2rem] overflow-hidden border border-border shadow-inner bg-muted">
               <iframe
-                src={`https://www.google.com/maps?q=${bridge.lat},${bridge.lng}&z=16&t=k&output=embed`}
+                src={`https://www.google.com/maps?q=${bridge.lat},${bridge.lng}&z=${zoomLevel}&t=${mapMode}${trafficParam}&output=embed`}
                 width="100%"
                 height="100%"
                 style={{ border: 0 }}
                 loading="lazy"
                 className={cn(
-                  "brightness-90 contrast-110",
-                  bridge.status === 'compromised' ? "grayscale-[50%] sepia-[20%]" : "grayscale-[30%]"
+                  "brightness-95 contrast-105",
+                  bridge.status === 'compromised' ? "grayscale-[30%] sepia-[10%]" : ""
                 )}
               />
             </div>
@@ -173,8 +179,10 @@ export default function BridgeDetailPage({ params }: { params: { id: string } })
                 </div>
               </div>
               <div className="p-4 bg-muted/30 rounded-2xl space-y-1 text-center md:text-left">
-                <div className="text-[11px] text-muted-foreground font-black uppercase tracking-widest">Precision</div>
-                <div className="text-xs font-bold">100% Audit</div>
+                <div className="text-[11px] text-muted-foreground font-black uppercase tracking-widest">Map View</div>
+                <div className="text-xs font-bold uppercase tracking-tight">
+                  {bridge.type === 'road' ? 'Traffic' : 'Terrain'} Mode
+                </div>
               </div>
             </div>
           </CardContent>
@@ -188,7 +196,7 @@ export default function BridgeDetailPage({ params }: { params: { id: string } })
               </div>
               <div className="space-y-2">
                 <h3 className="text-2xl font-black leading-tight">Explore Ground Reality on Google Maps</h3>
-                <p className="text-sm text-primary-foreground/70 font-medium">
+                <p className="text-sm text-primary-foreground/70 font-medium leading-relaxed">
                   Verify current traffic, latest user photos, and community reviews for {bridge.name} in real-time.
                 </p>
               </div>
@@ -222,14 +230,14 @@ export default function BridgeDetailPage({ params }: { params: { id: string } })
                           <Badge variant="destructive" className="capitalize font-black text-[10px] px-2 py-0.5">{incident.type}</Badge>
                           <div className="text-[11px] text-muted-foreground font-black">{new Date(incident.date).toLocaleDateString()}</div>
                         </div>
-                        <p className="text-sm font-bold leading-relaxed">{incident.description}</p>
+                        <p className="text-[13px] font-bold leading-relaxed">{incident.description}</p>
                       </div>
                       <div className="pt-2 border-t border-destructive/10">
                         <a 
                           href={incident.source_url} 
                           target="_blank" 
                           rel="noopener noreferrer"
-                          className="text-[11px] font-black text-primary hover:text-primary/80 flex items-center gap-1.5 uppercase tracking-widest"
+                          className="text-[12px] font-black text-primary hover:text-primary/80 flex items-center gap-1.5 uppercase tracking-widest"
                         >
                           View Official Report <ExternalLink className="h-3.5 w-3.5" />
                         </a>
