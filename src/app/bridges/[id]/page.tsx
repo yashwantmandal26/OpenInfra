@@ -1,4 +1,4 @@
-import { BRIDGES, COMPANIES, INCIDENTS, SOURCES } from "@/app/data/mock-data";
+import { BRIDGES, COMPANIES, INCIDENTS } from "@/app/data/mock-data";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -11,11 +11,8 @@ import {
   AlertTriangle, 
   CheckCircle2,
   AlertCircle,
-  FileText,
-  ShieldCheck,
   Map as MapIcon,
   Maximize2,
-  MoveHorizontal,
   Camera,
   MapPin,
   TrendingUp,
@@ -25,6 +22,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
+import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 export default function BridgeDetailPage({ params }: { params: { id: string } }) {
   const bridge = BRIDGES.find(b => b.id === params.id);
@@ -37,6 +35,12 @@ export default function BridgeDetailPage({ params }: { params: { id: string } })
   const costOverrunPercent = ((bridge.actual_cost_crore - bridge.estimated_cost_crore) / bridge.estimated_cost_crore) * 100;
 
   const googleMapsSearchUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(bridge.name + ' ' + bridge.state + ' India')}`;
+
+  // Find a suitable placeholder image from the registry
+  const isCompromised = bridge.status === 'compromised';
+  const placeholder = PlaceHolderImages.find(img => 
+    isCompromised ? img.imageHint === 'bridge collapse' : img.description.includes(bridge.name)
+  ) || PlaceHolderImages[0];
 
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-right-4 duration-500 max-w-7xl mx-auto">
@@ -113,9 +117,9 @@ export default function BridgeDetailPage({ params }: { params: { id: string } })
             <div className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">Project Timeline</div>
             <History className="h-4 w-4 text-primary opacity-30" />
           </div>
-          <div className="text-3xl font-black text-primary">{bridge.actual_duration_months} Months</div>
+          <div className="text-3xl font-black text-primary">{bridge.start_year} — {bridge.completion_year}</div>
           <div className="text-[10px] font-bold text-muted-foreground bg-muted/50 px-2 py-1 rounded-md inline-block">
-            Planned: {bridge.planned_duration_months} Months
+            Construction: {bridge.actual_duration_months} Months
           </div>
         </Card>
 
@@ -130,7 +134,7 @@ export default function BridgeDetailPage({ params }: { params: { id: string } })
           )}>
             {delayMonths > 0 ? `+${delayMonths} Mo` : "No Delay"}
           </div>
-          <div className="text-[10px] font-bold text-muted-foreground">Construction Cadence</div>
+          <div className="text-[10px] font-bold text-muted-foreground">Cadence Assessment</div>
         </Card>
       </div>
 
@@ -203,11 +207,11 @@ export default function BridgeDetailPage({ params }: { params: { id: string } })
           <CardContent className="p-8 pt-4 space-y-6">
             <div className="relative aspect-[4/3] rounded-[2rem] overflow-hidden group">
               <Image 
-                src={`https://picsum.photos/seed/${bridge.id}-field/600/400`} 
+                src={placeholder.imageUrl} 
                 fill 
                 alt="Infrastructure Field View" 
                 className="object-cover group-hover:scale-105 transition-transform duration-700"
-                data-ai-hint={bridge.real_image_hint}
+                data-ai-hint={placeholder.imageHint}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
               <div className="absolute bottom-4 left-4 text-white text-[10px] font-black uppercase tracking-widest opacity-80">
