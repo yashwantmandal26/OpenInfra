@@ -47,8 +47,8 @@ export default function BridgeDetailPage({ params }: { params: { id: string } })
             <Badge variant="outline" className="bg-primary/5 text-primary border-primary/20 font-black uppercase text-[10px] tracking-widest">
               {bridge.state}
             </Badge>
-            <Badge variant="secondary" className="font-black uppercase text-[10px] tracking-widest">
-              Completed {bridge.completion_year}
+            <Badge variant={bridge.status === 'compromised' ? 'destructive' : 'secondary'} className="font-black uppercase text-[10px] tracking-widest">
+              {bridge.status === 'compromised' ? 'Structural Alert' : `Completed ${bridge.completion_year}`}
             </Badge>
             {bridge.type === 'road' && (
               <Badge className="bg-secondary/10 text-secondary-foreground border-none font-black uppercase text-[10px] tracking-widest">
@@ -78,7 +78,6 @@ export default function BridgeDetailPage({ params }: { params: { id: string } })
         </div>
       </div>
 
-      {/* Visual Audit Section */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <Card className="lg:col-span-2 border-none shadow-xl rounded-[2.5rem] overflow-hidden bg-white">
           <CardHeader className="flex flex-row items-center justify-between p-8 pb-4">
@@ -98,26 +97,34 @@ export default function BridgeDetailPage({ params }: { params: { id: string } })
                 height="100%"
                 style={{ border: 0 }}
                 loading="lazy"
-                className="grayscale-[30%] brightness-90 contrast-110"
+                className={cn(
+                  "brightness-90 contrast-110",
+                  bridge.status === 'compromised' ? "grayscale-[50%] sepia-[20%]" : "grayscale-[30%]"
+                )}
               />
             </div>
             
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               <div className="p-4 bg-muted/30 rounded-2xl space-y-1">
                 <div className="text-[10px] text-muted-foreground font-black uppercase tracking-widest">Latitude</div>
-                <div className="text-sm font-mono font-bold">{bridge.lat.toFixed(4)}</div>
+                <div className="text-sm font-mono font-bold">{bridge.lat.toFixed(5)}</div>
               </div>
               <div className="p-4 bg-muted/30 rounded-2xl space-y-1">
                 <div className="text-[10px] text-muted-foreground font-black uppercase tracking-widest">Longitude</div>
-                <div className="text-sm font-mono font-bold">{bridge.lng.toFixed(4)}</div>
+                <div className="text-sm font-mono font-bold">{bridge.lng.toFixed(5)}</div>
               </div>
               <div className="p-4 bg-muted/30 rounded-2xl space-y-1">
-                <div className="text-[10px] text-muted-foreground font-black uppercase tracking-widest">Visual Status</div>
-                <div className="text-sm font-bold text-[#4CCD38]">Operational</div>
+                <div className="text-[10px] text-muted-foreground font-black uppercase tracking-widest">Visual Health</div>
+                <div className={cn(
+                  "text-sm font-bold",
+                  bridge.status === 'compromised' ? "text-destructive" : "text-[#4CCD38]"
+                )}>
+                  {bridge.status === 'compromised' ? "Compromised" : "Operational"}
+                </div>
               </div>
               <div className="p-4 bg-muted/30 rounded-2xl space-y-1">
                 <div className="text-[10px] text-muted-foreground font-black uppercase tracking-widest">Precision</div>
-                <div className="text-sm font-bold">99.9% Audit</div>
+                <div className="text-sm font-bold">100% Audit</div>
               </div>
             </div>
 
@@ -130,12 +137,12 @@ export default function BridgeDetailPage({ params }: { params: { id: string } })
                 <div className="flex flex-col md:flex-row items-center gap-8">
                   <div className="flex-1 space-y-2 text-center md:text-left">
                     <div className="text-[10px] text-muted-foreground uppercase font-black tracking-widest">Commencement Point</div>
-                    <div className="text-lg font-black text-primary">Latitude {bridge.lat.toFixed(3)}</div>
+                    <div className="text-lg font-black text-primary">{bridge.lat.toFixed(4)}, {bridge.lng.toFixed(4)}</div>
                   </div>
                   <MoveHorizontal className="h-8 w-8 text-primary/30 shrink-0" />
                   <div className="flex-1 space-y-2 text-center md:text-right">
                     <div className="text-[10px] text-muted-foreground uppercase font-black tracking-widest">Completion Point</div>
-                    <div className="text-lg font-black text-primary">Latitude {bridge.lat_end.toFixed(3)}</div>
+                    <div className="text-lg font-black text-primary">{bridge.lat_end.toFixed(4)}, {bridge.lng_end?.toFixed(4)}</div>
                   </div>
                 </div>
               </div>
@@ -166,7 +173,7 @@ export default function BridgeDetailPage({ params }: { params: { id: string } })
             </div>
 
             <div className="space-y-4 pt-4 border-t">
-               <h4 className="text-[10px] font-black uppercase text-muted-foreground tracking-[0.2em]">Incident Log</h4>
+               <h4 className="text-[10px] font-black uppercase text-muted-foreground tracking-[0.2em]">Accountability Log</h4>
                {bridgeIncidents.length > 0 ? (
                 <div className="space-y-4">
                   {bridgeIncidents.map(incident => (
@@ -190,8 +197,8 @@ export default function BridgeDetailPage({ params }: { params: { id: string } })
               ) : (
                 <div className="text-center py-10 bg-[#4CCD38]/5 rounded-3xl border border-[#4CCD38]/10">
                   <CheckCircle2 className="h-12 w-12 text-[#4CCD38] mx-auto mb-4 opacity-40" />
-                  <p className="text-xs font-black text-muted-foreground uppercase tracking-widest">No structural issues</p>
-                  <p className="text-[10px] text-muted-foreground mt-1 px-4">Satellite and ground news data confirm integrity.</p>
+                  <p className="text-xs font-black text-muted-foreground uppercase tracking-widest">Structural Compliance OK</p>
+                  <p className="text-[10px] text-muted-foreground mt-1 px-4">Satellite and ground telemetry confirm asset integrity.</p>
                 </div>
               )}
             </div>
@@ -204,7 +211,7 @@ export default function BridgeDetailPage({ params }: { params: { id: string } })
           <CardHeader className="bg-primary/5 p-8">
             <CardTitle className="text-xl font-black flex items-center gap-3">
               <Clock className="h-6 w-6 text-primary" />
-              Delivery Efficiency
+              Timeline Discrepancy
             </CardTitle>
           </CardHeader>
           <CardContent className="p-8 space-y-8">
@@ -301,7 +308,7 @@ export default function BridgeDetailPage({ params }: { params: { id: string } })
                 <ExternalLink className="h-5 w-5 text-muted-foreground group-hover:text-primary transition-colors" />
               </a>
             )) : (
-              <p className="text-sm text-muted-foreground text-center py-4 italic">Metadata compiled from public record audits.</p>
+              <p className="text-sm text-muted-foreground text-center py-4 italic">Public records indicate sanctioned project status.</p>
             )}
           </div>
           <div className="mt-8 p-6 bg-yellow-50 rounded-[2rem] border border-yellow-100 flex gap-4">
@@ -309,7 +316,7 @@ export default function BridgeDetailPage({ params }: { params: { id: string } })
             <div className="space-y-1">
               <h4 className="text-xs font-black text-yellow-800 uppercase tracking-widest">Accuracy Notice</h4>
               <p className="text-[11px] text-yellow-700 font-medium leading-relaxed">
-                Satellite coordinates and construction spans are calculated based on sanctioned Detailed Project Reports (DPR). Real-world imagery may vary slightly due to landscape changes or monsoon shifts.
+                Coordinate data is obtained via sanctioned DPR filings. Satellite imagery of structural failures is updated following public news reports.
               </p>
             </div>
           </div>
