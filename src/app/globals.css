@@ -44,7 +44,7 @@
     /* Refined Charcoal Grey Theme - Less Dark, Better Contrast */
     --background: 240 4% 16%;
     --foreground: 0 0% 100%;
-    --card: 240 4% 20%;
+    --card: 240 4% 20%; /* Distinct Dark Grey for Cards */
     --card-foreground: 0 0% 100%;
     --popover: 240 4% 22%;
     --popover-foreground: 0 0% 100%;
