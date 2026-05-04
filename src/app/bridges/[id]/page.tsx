@@ -113,7 +113,7 @@ export default async function BridgeDetailPage({ params }: { params: Promise<{ i
             "text-2xl font-black",
             delayMonths > 0 ? "text-primary dark:text-foreground" : "text-status-success"
           )}>
-            {delayMonths > 0 ? `+${delayMonths} Mo` : "No Delay"}
+            {delayMonths > 0 ? `+${delayMonths} Months` : "No Delay"}
           </div>
           <div className="text-[11px] font-bold text-muted-foreground">Delivery Cadence OK</div>
         </Card>

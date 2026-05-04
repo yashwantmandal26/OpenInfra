@@ -118,8 +118,8 @@ export default function DashboardPage() {
               
               <div className="flex flex-col p-6 bg-primary/5 rounded-[2rem] border border-primary/10">
                 <div className="text-[11px] font-black text-primary dark:text-foreground uppercase tracking-widest mb-2">Time Delay</div>
-                <div className="text-3xl md:text-4xl font-black text-primary dark:text-foreground tracking-tighter">+{averageDelayMonths.toFixed(0)}mo</div>
-                <div className="text-[11px] text-muted-foreground mt-2 font-bold">MONTHS PAST DEADLINE (AVG)</div>
+                <div className="text-3xl md:text-4xl font-black text-primary dark:text-foreground tracking-tighter">+{averageDelayMonths.toFixed(0)} Months</div>
+                <div className="text-[11px] text-muted-foreground mt-2 font-bold">AVG DELAY PAST DEADLINE</div>
               </div>
             </div>
 
