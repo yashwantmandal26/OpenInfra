@@ -38,9 +38,15 @@ export default function BridgeDetailPage({ params }: { params: { id: string } })
 
   // Find a suitable placeholder image from the registry
   const isCompromised = bridge.status === 'compromised';
-  const placeholder = PlaceHolderImages.find(img => 
-    isCompromised ? img.imageHint === 'bridge collapse' : img.description.includes(bridge.name)
-  ) || PlaceHolderImages[0];
+  const placeholder = (PlaceHolderImages || []).find(img => {
+    if (isCompromised && img.imageHint === 'bridge collapse') return true;
+    return bridge.name.toLowerCase().includes(img.description.toLowerCase()) || 
+           img.description.toLowerCase().includes(bridge.name.toLowerCase()) ||
+           img.imageHint === bridge.real_image_hint;
+  }) || (PlaceHolderImages && PlaceHolderImages[0]) || { 
+    imageUrl: 'https://picsum.photos/seed/default-bridge/600/400', 
+    imageHint: 'bridge construction' 
+  };
 
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-right-4 duration-500 max-w-7xl mx-auto">
@@ -117,7 +123,9 @@ export default function BridgeDetailPage({ params }: { params: { id: string } })
             <div className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">Project Timeline</div>
             <History className="h-4 w-4 text-primary opacity-30" />
           </div>
-          <div className="text-3xl font-black text-primary">{bridge.start_year} — {bridge.completion_year}</div>
+          <div className="text-4xl md:text-5xl font-black text-primary tracking-tighter">
+            {bridge.start_year} — {bridge.completion_year}
+          </div>
           <div className="text-[10px] font-bold text-muted-foreground bg-muted/50 px-2 py-1 rounded-md inline-block">
             Construction: {bridge.actual_duration_months} Months
           </div>
