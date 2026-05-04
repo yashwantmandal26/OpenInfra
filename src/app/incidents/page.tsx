@@ -118,11 +118,11 @@ export default function IncidentsPage() {
                       href={incident.source_url} 
                       target="_blank" 
                       rel="noopener noreferrer"
-                      className="text-[10px] font-black text-primary flex items-center gap-2 hover:underline uppercase tracking-[0.2em]"
+                      className="text-[11px] font-black text-primary flex items-center gap-2 hover:underline uppercase tracking-[0.2em]"
                     >
                       <ExternalLink className="h-4 w-4" /> Verification Source
                     </a>
-                    <Link href={`/bridges/${bridge?.id}`} className="text-[10px] font-black text-muted-foreground flex items-center gap-2 hover:text-primary transition-all uppercase tracking-[0.2em] group">
+                    <Link href={`/bridges/${bridge?.id}`} className="text-[11px] font-black text-muted-foreground flex items-center gap-2 hover:text-primary transition-all uppercase tracking-[0.2em] group">
                       Full Asset Audit <ChevronRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
                     </Link>
                   </div>
