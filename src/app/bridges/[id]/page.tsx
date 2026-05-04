@@ -1,6 +1,7 @@
 import { BRIDGES, COMPANIES, INCIDENTS, SOURCES } from "@/app/data/mock-data";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import { 
   Building2, 
   ChevronLeft, 
@@ -16,7 +17,8 @@ import {
   Map as MapIcon,
   Maximize2,
   MoveHorizontal,
-  Camera
+  Camera,
+  MapPin
 } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -34,6 +36,8 @@ export default function BridgeDetailPage({ params }: { params: { id: string } })
   const delayMonths = bridge.actual_duration_months - bridge.planned_duration_months;
   const costOverrunPercent = ((bridge.actual_cost_crore - bridge.estimated_cost_crore) / bridge.estimated_cost_crore) * 100;
 
+  const googleMapsSearchUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(bridge.name + ' ' + bridge.state + ' India')}`;
+
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-right-4 duration-500 max-w-7xl mx-auto">
       <Link href="/bridges" className="flex items-center gap-2 text-primary hover:underline text-sm font-black uppercase tracking-widest">
@@ -50,11 +54,6 @@ export default function BridgeDetailPage({ params }: { params: { id: string } })
             <Badge variant={bridge.status === 'compromised' ? 'destructive' : 'secondary'} className="font-black uppercase text-[10px] tracking-widest">
               {bridge.status === 'compromised' ? 'Structural Alert' : `Completed ${bridge.completion_year}`}
             </Badge>
-            {bridge.type === 'road' && (
-              <Badge className="bg-secondary/10 text-secondary-foreground border-none font-black uppercase text-[10px] tracking-widest">
-                Expressway Project
-              </Badge>
-            )}
           </div>
           <h1 className="text-5xl font-black font-headline text-primary tracking-tighter leading-tight">{bridge.name}</h1>
           <div className="flex items-center gap-6 text-muted-foreground font-bold text-sm">
@@ -85,9 +84,16 @@ export default function BridgeDetailPage({ params }: { params: { id: string } })
               <MapIcon className="h-6 w-6 text-primary" />
               Satellite Visual Verification
             </CardTitle>
-            <Link href="/map" className="text-xs text-primary font-black hover:underline flex items-center gap-1 uppercase tracking-widest">
-              Open Full Map <Maximize2 className="h-4 w-4" />
-            </Link>
+            <div className="flex gap-2">
+              <a href={googleMapsSearchUrl} target="_blank" rel="noopener noreferrer">
+                <Button variant="outline" size="sm" className="text-[10px] font-black uppercase border-primary/20">
+                  <MapPin className="h-3 w-3 mr-1" /> View in Google Maps
+                </Button>
+              </a>
+              <Link href="/map" className="text-xs text-primary font-black hover:underline flex items-center gap-1 uppercase tracking-widest bg-primary/5 px-3 py-1.5 rounded-lg">
+                Full Audit <Maximize2 className="h-4 w-4" />
+              </Link>
+            </div>
           </CardHeader>
           <CardContent className="p-8 pt-4 space-y-6">
             <div className="aspect-video relative rounded-[2rem] overflow-hidden border border-border shadow-inner bg-muted">
@@ -127,26 +133,6 @@ export default function BridgeDetailPage({ params }: { params: { id: string } })
                 <div className="text-sm font-bold">100% Audit</div>
               </div>
             </div>
-
-            {bridge.type === 'road' && bridge.lat_end && (
-              <div className="p-6 bg-primary/5 rounded-3xl border border-primary/10 space-y-4">
-                <div className="flex items-center justify-between">
-                  <h4 className="text-xs font-black uppercase text-primary tracking-[0.2em]">Construction Span Profile</h4>
-                  <Badge className="bg-primary/10 text-primary border-none text-[10px] font-black uppercase">Verified Builder Path</Badge>
-                </div>
-                <div className="flex flex-col md:flex-row items-center gap-8">
-                  <div className="flex-1 space-y-2 text-center md:text-left">
-                    <div className="text-[10px] text-muted-foreground uppercase font-black tracking-widest">Commencement Point</div>
-                    <div className="text-lg font-black text-primary">{bridge.lat.toFixed(4)}, {bridge.lng.toFixed(4)}</div>
-                  </div>
-                  <MoveHorizontal className="h-8 w-8 text-primary/30 shrink-0" />
-                  <div className="flex-1 space-y-2 text-center md:text-right">
-                    <div className="text-[10px] text-muted-foreground uppercase font-black tracking-widest">Completion Point</div>
-                    <div className="text-lg font-black text-primary">{bridge.lat_end.toFixed(4)}, {bridge.lng_end?.toFixed(4)}</div>
-                  </div>
-                </div>
-              </div>
-            )}
           </CardContent>
         </Card>
 
@@ -183,14 +169,6 @@ export default function BridgeDetailPage({ params }: { params: { id: string } })
                         <div className="text-[10px] text-muted-foreground font-black">{new Date(incident.date).toLocaleDateString()}</div>
                       </div>
                       <p className="text-xs font-bold leading-relaxed">{incident.description}</p>
-                      <a 
-                        href={incident.source_url} 
-                        target="_blank" 
-                        rel="noopener noreferrer"
-                        className="text-[10px] text-primary font-black flex items-center gap-1 hover:underline pt-2 uppercase tracking-widest"
-                      >
-                        <ExternalLink className="h-3 w-3" /> View Evidence Report
-                      </a>
                     </div>
                   ))}
                 </div>
@@ -198,130 +176,12 @@ export default function BridgeDetailPage({ params }: { params: { id: string } })
                 <div className="text-center py-10 bg-[#4CCD38]/5 rounded-3xl border border-[#4CCD38]/10">
                   <CheckCircle2 className="h-12 w-12 text-[#4CCD38] mx-auto mb-4 opacity-40" />
                   <p className="text-xs font-black text-muted-foreground uppercase tracking-widest">Structural Compliance OK</p>
-                  <p className="text-[10px] text-muted-foreground mt-1 px-4">Satellite and ground telemetry confirm asset integrity.</p>
                 </div>
               )}
             </div>
           </CardContent>
         </Card>
       </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <Card className="border-none shadow-xl rounded-[2.5rem] overflow-hidden bg-white">
-          <CardHeader className="bg-primary/5 p-8">
-            <CardTitle className="text-xl font-black flex items-center gap-3">
-              <Clock className="h-6 w-6 text-primary" />
-              Timeline Discrepancy
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="p-8 space-y-8">
-            <div className="grid grid-cols-2 gap-6">
-              <div className="space-y-2">
-                <div className="text-[10px] text-muted-foreground uppercase font-black tracking-widest">DPR Duration</div>
-                <div className="text-2xl font-black text-primary">{bridge.planned_duration_months} <span className="text-xs uppercase">Mo</span></div>
-              </div>
-              <div className="space-y-2">
-                <div className="text-[10px] text-muted-foreground uppercase font-black tracking-widest">Actual Delivery</div>
-                <div className="text-2xl font-black text-primary">{bridge.actual_duration_months} <span className="text-xs uppercase">Mo</span></div>
-              </div>
-            </div>
-
-            <div className={cn(
-              "p-6 rounded-3xl flex items-center justify-between shadow-inner",
-              delayMonths <= 0 ? "bg-[#4CCD38]/10" : "bg-status-warning/10"
-            )}>
-              <div className="text-xs font-black uppercase tracking-widest text-muted-foreground">Audit Verdict</div>
-              <div className={cn(
-                "text-2xl font-black",
-                delayMonths <= 0 ? "text-[#4CCD38]" : "text-[#d1a31b]"
-              )}>
-                {delayMonths <= 0 ? "Delivered On Time" : `+${delayMonths} Month Delay`}
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card className="border-none shadow-xl rounded-[2.5rem] overflow-hidden bg-white">
-          <CardHeader className="bg-secondary/10 p-8">
-            <CardTitle className="text-xl font-black flex items-center gap-3">
-              <IndianRupee className="h-6 w-6 text-secondary" />
-              Financial Audit
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="p-8 space-y-8">
-            <div className="grid grid-cols-2 gap-6">
-              <div className="space-y-2">
-                <div className="text-[10px] text-muted-foreground uppercase font-black tracking-widest">Estimated Cost</div>
-                <div className="text-2xl font-black text-primary">₹{bridge.estimated_cost_crore} <span className="text-xs uppercase">Cr</span></div>
-              </div>
-              <div className="space-y-2">
-                <div className="text-[10px] text-muted-foreground uppercase font-black tracking-widest">Final Audit Cost</div>
-                <div className="text-2xl font-black text-primary">₹{bridge.actual_cost_crore} <span className="text-xs uppercase">Cr</span></div>
-              </div>
-            </div>
-
-            <div className={cn(
-              "p-6 rounded-3xl flex items-center justify-between shadow-inner",
-              costOverrunPercent <= 5 ? "bg-[#4CCD38]/10" : "bg-destructive/10"
-            )}>
-              <div className="text-xs font-black uppercase tracking-widest text-muted-foreground">Cost Variance</div>
-              <div className={cn(
-                "text-2xl font-black",
-                costOverrunPercent <= 5 ? "text-[#4CCD38]" : "text-destructive"
-              )}>
-                {costOverrunPercent.toFixed(1)}% <span className="text-xs uppercase">{costOverrunPercent > 0 ? 'Overrun' : 'Under'}</span>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-
-      <Card className="border-none shadow-xl rounded-[2.5rem] bg-white overflow-hidden">
-        <CardHeader className="p-8 pb-4">
-          <CardTitle className="text-xl font-black flex items-center gap-3">
-            <FileText className="h-6 w-6 text-primary" />
-            Verification Data Sources
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="p-8 pt-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {bridgeSources.length > 0 ? bridgeSources.map(source => (
-              <a 
-                key={source.id}
-                href={source.source_url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-between p-5 bg-muted/30 rounded-3xl hover:bg-muted/50 transition-all group"
-              >
-                <div className="flex items-center gap-4">
-                  <div className={cn(
-                    "p-3 rounded-2xl bg-white shadow-sm",
-                    source.source_type === "government" ? "text-primary" : "text-secondary"
-                  )}>
-                    {source.source_type === "government" ? <ShieldCheck className="h-5 w-5" /> : <FileText className="h-5 w-5" />}
-                  </div>
-                  <div>
-                    <div className="text-xs font-black uppercase tracking-widest leading-none">{source.source_type} Verified</div>
-                    <div className="text-[10px] text-muted-foreground font-bold truncate max-w-[140px] mt-1">{source.source_url}</div>
-                  </div>
-                </div>
-                <ExternalLink className="h-5 w-5 text-muted-foreground group-hover:text-primary transition-colors" />
-              </a>
-            )) : (
-              <p className="text-sm text-muted-foreground text-center py-4 italic">Public records indicate sanctioned project status.</p>
-            )}
-          </div>
-          <div className="mt-8 p-6 bg-yellow-50 rounded-[2rem] border border-yellow-100 flex gap-4">
-            <AlertCircle className="h-6 w-6 text-yellow-600 shrink-0" />
-            <div className="space-y-1">
-              <h4 className="text-xs font-black text-yellow-800 uppercase tracking-widest">Accuracy Notice</h4>
-              <p className="text-[11px] text-yellow-700 font-medium leading-relaxed">
-                Coordinate data is obtained via sanctioned DPR filings. Satellite imagery of structural failures is updated following public news reports.
-              </p>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
     </div>
   );
 }

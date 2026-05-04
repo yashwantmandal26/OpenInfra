@@ -4,10 +4,11 @@ import { useState } from "react";
 import { BRIDGES, INCIDENTS, COMPANIES } from "../data/mock-data";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { MapPin, Info, Layers, Maximize2, AlertTriangle, ShieldCheck, MoveHorizontal, Building2, Camera } from "lucide-react";
+import { MapPin, Info, Layers, Maximize2, AlertTriangle, ShieldCheck, MoveHorizontal, Building2, Camera, ExternalLink } from "lucide-react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
+import { Button } from "@/components/ui/button";
 
 export default function MapPage() {
   const [selectedProject, setSelectedProject] = useState(BRIDGES[0]);
@@ -15,6 +16,7 @@ export default function MapPage() {
   const company = COMPANIES.find(c => c.id === selectedProject.company_id);
 
   const mapUrl = `https://www.google.com/maps?q=${selectedProject.lat},${selectedProject.lng}&z=15&t=k&output=embed`;
+  const googleMapsSearchUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(selectedProject.name + ' ' + selectedProject.state + ' India')}`;
 
   return (
     <div className="h-[calc(100vh-4rem)] flex flex-col gap-6 animate-in fade-in duration-500">
@@ -28,9 +30,9 @@ export default function MapPage() {
             <Layers className="h-3 w-3 text-primary" />
             <span className="font-bold">Telemetry Active</span>
           </Badge>
-          <button className="bg-primary text-white p-2 rounded-lg shadow-lg hover:opacity-90 transition-opacity">
-            <Maximize2 className="h-4 w-4" />
-          </button>
+          <Button variant="default" size="sm" className="shadow-lg font-black uppercase tracking-widest text-[10px]" onClick={() => window.open(googleMapsSearchUrl, '_blank')}>
+            <ExternalLink className="h-4 w-4 mr-2" /> Open In Google Maps
+          </Button>
         </div>
       </div>
 
@@ -41,7 +43,6 @@ export default function MapPage() {
             <h3 className="text-[10px] font-black uppercase text-muted-foreground tracking-[0.2em]">Asset Registry</h3>
           </div>
           {BRIDGES.map(project => {
-            const hasIncident = INCIDENTS.some(i => i.bridge_id === project.id);
             const isSelected = selectedProject.id === project.id;
             
             return (
@@ -97,7 +98,6 @@ export default function MapPage() {
             )}
           />
           
-          {/* Map Overlay info */}
           <div className="absolute top-6 left-6 p-4 bg-black/80 backdrop-blur-xl rounded-2xl text-white border border-white/10 shadow-2xl space-y-3 max-w-[280px]">
             <div className="flex items-center gap-2">
               <div className={cn(
@@ -111,21 +111,6 @@ export default function MapPage() {
             <div className="space-y-1">
               <div className="text-xs font-black">{selectedProject.name}</div>
               <div className="text-[10px] opacity-70">Registry: {selectedProject.state}</div>
-            </div>
-          </div>
-
-          <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-4">
-            <div className="p-3 bg-white/90 backdrop-blur shadow-2xl rounded-2xl border border-border flex items-center gap-4">
-               <div className="flex items-center gap-2">
-                  <div className="h-2 w-2 rounded-full bg-primary" />
-                  <span className="text-[10px] font-bold">DPR Start</span>
-               </div>
-               {selectedProject.type === 'road' && (
-                 <div className="flex items-center gap-2">
-                    <div className="h-2 w-2 rounded-full bg-secondary" />
-                    <span className="text-[10px] font-bold">DPR End</span>
-                 </div>
-               )}
             </div>
           </div>
         </div>
@@ -151,12 +136,17 @@ export default function MapPage() {
                   {selectedProject.status === 'compromised' ? "Failure Evidence" : "Site Audit Photo"}
                 </Badge>
               </div>
-              <div className="absolute bottom-4 left-4 text-white">
-                <div className="text-[10px] font-black uppercase tracking-widest opacity-70">Field Reality</div>
-                <div className="font-black text-lg">{selectedProject.name}</div>
-              </div>
             </div>
             <CardContent className="p-6 space-y-6">
+              <Button 
+                variant="outline" 
+                className="w-full h-12 rounded-xl font-black uppercase tracking-widest text-[11px] border-primary/20 hover:bg-primary/5 group"
+                onClick={() => window.open(googleMapsSearchUrl, '_blank')}
+              >
+                <MapPin className="h-4 w-4 mr-2 text-primary group-hover:scale-125 transition-transform" />
+                Inspect Coordinates on Maps
+              </Button>
+
               <div className="grid grid-cols-2 gap-4">
                 <div className="p-3 bg-muted/30 rounded-2xl space-y-1">
                   <div className="text-[9px] text-muted-foreground font-black uppercase tracking-wider">Builder</div>
@@ -175,25 +165,6 @@ export default function MapPage() {
                   </div>
                 </div>
               </div>
-
-              {selectedProject.type === 'road' && selectedProject.lat_end && (
-                <div className="p-4 bg-primary/5 rounded-2xl border border-primary/10 space-y-3">
-                  <div className="flex items-center justify-between">
-                    <h4 className="text-[10px] font-black uppercase text-primary tracking-widest">Construction Span</h4>
-                  </div>
-                  <div className="flex items-center gap-4">
-                    <div className="flex-1 space-y-1">
-                      <div className="text-[8px] text-muted-foreground uppercase font-bold">Coord A</div>
-                      <div className="text-[10px] font-mono font-bold">{selectedProject.lat.toFixed(4)}, {selectedProject.lng.toFixed(4)}</div>
-                    </div>
-                    <MoveHorizontal className="h-4 w-4 text-primary shrink-0" />
-                    <div className="flex-1 space-y-1 text-right">
-                      <div className="text-[8px] text-muted-foreground uppercase font-bold">Coord B</div>
-                      <div className="text-[10px] font-mono font-bold">{selectedProject.lat_end.toFixed(4)}, {selectedProject.lng_end?.toFixed(4)}</div>
-                    </div>
-                  </div>
-                </div>
-              )}
 
               <div className="space-y-4">
                 <h4 className="text-[10px] font-black uppercase text-muted-foreground flex items-center gap-2 tracking-[0.2em]">
