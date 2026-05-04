@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -10,13 +9,14 @@ import {
   Trophy, 
   Search,
   Newspaper,
-  ShieldCheck
+  ShieldCheck,
+  Info
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "./ThemeToggle";
 
 export const navItems = [
-  { href: "/", label: "Dashboard", icon: Home },
+  { href: "/dashboard", label: "Dashboard", icon: Home },
   { href: "/bridges", label: "Infra Directory", icon: MapPin },
   { href: "/companies", label: "Accountability", icon: Trophy },
   { href: "/incidents", label: "Incident Watch", icon: AlertTriangle },
@@ -68,6 +68,17 @@ export function Navigation() {
             </Link>
           );
         })}
+        
+        <Link
+          href="/"
+          className={cn(
+            "flex items-center gap-3 px-4 py-3.5 rounded-2xl transition-all duration-300 text-sm font-bold text-muted-foreground hover:bg-muted hover:text-primary",
+            pathname === "/" && "bg-muted text-primary"
+          )}
+        >
+          <Info className="h-5 w-5" />
+          Introduction
+        </Link>
       </nav>
 
       <div className="p-6 space-y-4">

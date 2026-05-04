@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, ShieldCheck, Search } from "lucide-react";
+import { Menu, ShieldCheck, Search, Info } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { 
   Sheet, 
@@ -79,6 +79,18 @@ export function MobileHeader() {
                     </SheetClose>
                   );
                 })}
+                <SheetClose asChild>
+                  <Link
+                    href="/"
+                    className={cn(
+                      "flex items-center gap-3 px-4 py-4 rounded-2xl transition-all duration-300 text-sm font-bold",
+                      pathname === "/" ? "bg-muted text-primary" : "text-muted-foreground"
+                    )}
+                  >
+                    <Info className="h-5 w-5" />
+                    Introduction
+                  </Link>
+                </SheetClose>
               </div>
               
               <div className="pb-24 pt-4 border-t border-border">
