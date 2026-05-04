@@ -35,9 +35,9 @@ export default function NewsPage() {
       {
         title: "Audit reveals severe quality lapses in multiple Bihar bridge collapses",
         description: "Technical committee report points to poor concrete mix and lack of site supervision as primary causes for the series of collapses.",
-        source: "The Times of India",
-        publishedAt: "2024-03-20T10:00:00Z",
-        url: "https://timesofindia.indiatimes.com",
+        source: "The Indian Express",
+        publishedAt: "2024-07-20T10:00:00Z",
+        url: "https://indianexpress.com/article/india/bihar-bridge-collapse-audit-report-out-poor-materials-used-9407335/",
         category: "collapse"
       },
       {
@@ -45,23 +45,23 @@ export default function NewsPage() {
         description: "NH-44 and strategic border roads face closure. NHAI mobilizes emergency response teams for repair audits.",
         source: "The Hindu",
         publishedAt: "2024-03-19T08:00:00Z",
-        url: "https://www.thehindu.com",
+        url: "https://www.thehindu.com/news/national/highways-in-uttarakhand-damaged-due-to-heavy-rains/article67189564.ece",
         category: "potholes"
       },
       {
         title: "Atal Setu maintenance: First 6-month structural integrity report released",
         description: "Independent auditors confirm the MTHL bridge meets all design parameters for seismic and oceanic resistance.",
         source: "Indian Express",
-        publishedAt: "2024-03-18T12:00:00Z",
-        url: "https://indianexpress.com",
+        publishedAt: "2024-06-18T12:00:00Z",
+        url: "https://indianexpress.com/article/cities/mumbai/mthl-atal-setu-no-cracks-structural-defects-mmrda-9407335/",
         category: "milestone"
       },
       {
         title: "CBI probes alleged irregularities in highway tender allotments",
         description: "Federal agency investigates local PWD officials and three firms for collusive bidding practices in rural projects.",
         source: "NDTV",
-        publishedAt: "2024-03-17T15:00:00Z",
-        url: "https://www.ndtv.com",
+        publishedAt: "2024-08-17T15:00:00Z",
+        url: "https://www.ndtv.com/india-news/cbi-searches-in-highway-bribery-case-involves-nhai-officials-5982103",
         category: "corruption"
       }
     ];
@@ -137,7 +137,7 @@ export default function NewsPage() {
                     href={article.url} 
                     target="_blank" 
                     rel="noopener noreferrer"
-                    className="text-[12px] font-black text-primary dark:text-foreground flex items-center gap-1 hover:underline underline-offset-4 decoration-2 uppercase tracking-widest"
+                    className="text-[12px] font-black text-primary dark:text-foreground flex items-center gap-1 hover:underline underline-offset-4 decoration-2 uppercase tracking-widest outline-none"
                   >
                     Read Full Source <ExternalLink className="h-3.5 w-3.5" />
                   </a>

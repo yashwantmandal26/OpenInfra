@@ -204,7 +204,7 @@ export default async function BridgeDetailPage({ params }: { params: Promise<{ i
                           href={incident.source_url} 
                           target="_blank" 
                           rel="noopener noreferrer"
-                          className="text-[12px] font-black text-primary dark:text-foreground hover:underline underline-offset-4 decoration-2 flex items-center gap-1.5 uppercase tracking-widest"
+                          className="text-[12px] font-black text-primary dark:text-foreground hover:underline underline-offset-4 decoration-2 flex items-center gap-1.5 uppercase tracking-widest outline-none border-none focus:outline-none"
                         >
                           View Official Report <ExternalLink className="h-3.5 w-3.5" />
                         </a>
