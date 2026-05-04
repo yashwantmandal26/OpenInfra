@@ -229,9 +229,9 @@ export default function BridgeDetailPage({ params }: { params: { id: string } })
                           href={incident.source_url} 
                           target="_blank" 
                           rel="noopener noreferrer"
-                          className="text-[10px] font-black text-primary hover:text-primary/80 flex items-center gap-1.5 uppercase tracking-widest"
+                          className="text-[11px] font-black text-primary hover:text-primary/80 flex items-center gap-1.5 uppercase tracking-widest"
                         >
-                          View Official Report <ExternalLink className="h-3 w-3" />
+                          View Official Report <ExternalLink className="h-3.5 w-3.5" />
                         </a>
                       </div>
                     </div>
